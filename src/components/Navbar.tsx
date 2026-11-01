@@ -74,12 +74,12 @@ export default function Navbar() {
   const navLinks = [
     { id: 'shop', label: 'فروشگاه محصولات', icon: ShopIcon },
     { id: 'vip', label: 'مشاوره VIP استاد', icon: Crown, highlight: true },
-    { id: 'ai', label: 'AI', icon: Sparkles },
     { id: 'blog', label: 'مقالات آموزشی', icon: BookOpen },
     { id: 'dream-game', label: 'بازی کنترل رویا 🎮', icon: Gamepad2 },
     { id: 'faq', label: 'سوالات متداول', icon: HelpCircle },
     { id: 'about', label: 'درباره من', icon: Info },
     { id: 'contact', label: 'تماس با من', icon: PhoneCall },
+    { id: 'ai', label: 'AI', icon: Sparkles },
   ];
 
   return (

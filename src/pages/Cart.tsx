@@ -120,7 +120,7 @@ export default function Cart() {
                 <span>توجه: سبد خرید شما شامل محصول پیش‌فروش است</span>
               </div>
               <p className="text-[11px] text-amber-900 leading-relaxed font-medium">
-                چاپ جدید مجموعه ۴ جلدی چهل دروازه در <strong>آذرماه ۱۴۰۵</strong> برای شما ارسال خواهد شد و هدیه ۵۰٪ تخفیف دوره‌های صوتی پس از نهایی‌سازی سفارش در اختیارتان قرار می‌گیرد.
+                چاپ جدید مجموعه ۴ جلدی چهل دروازه در <strong>فروردین ماه ۱۴۰۶</strong> برای شما ارسال خواهد شد و هدیه ۵۰٪ تخفیف دوره‌های صوتی پس از نهایی‌سازی سفارش در اختیارتان قرار می‌گیرد.
               </p>
             </div>
           )}
@@ -172,7 +172,7 @@ export default function Cart() {
                         </span>
                         {isItemPreOrder && (
                           <span className="inline-block text-[9px] bg-amber-100 border border-amber-300 text-amber-900 px-2.5 py-0.5 rounded-full font-bold">
-                            📦 پیش‌فروش چاپ جدید (تحویل: آذرماه ۱۴۰۵)
+                            📦 پیش‌فروش چاپ جدید (تحویل: فروردین ماه ۱۴۰۶)
                           </span>
                         )}
                       </div>

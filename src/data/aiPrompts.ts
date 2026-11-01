@@ -50,6 +50,9 @@ import imgAtomicExplosion from '../assets/images/ترند انفجار اتمی.
 // Project "Hunting Nightmares" reference image
 import imgSlapNightmare from '../assets/images/سیلی زدن به کابوس.jpg';
 
+// Project "Dream Bed" reference image
+import imgDreamBed from '../assets/images/تختخواب رویایی من.jpg';
+
 export interface AiPromptImage {
   id: string;
   url: string;
@@ -512,6 +515,47 @@ export const AI_PROMPTS: AiPromptProject[] = [
     ],
     dateAdded: '۱۴۰۳/۱۲/۰۷',
     tags: ['Hunting Nightmares', 'Insidious', 'Higgsfield', 'Genjutsu', 'Video Prompt', 'جایگزینی کاراکتر', 'Motion Transfer']
+  },
+  {
+    id: 'my-dream-bed',
+    title: 'تختخواب رویایی من',
+    shortIdea: 'ویدیوی فوتورئال عمودی از ورود دختر به تختخواب بزرگ و مقیاس عظیم با حفظ کامل ابعاد رفرنس.',
+    category: 'video',
+    categoryLabel: 'تصویر و ویدیو',
+    model: 'Kling AI / Runway Gen-3 / Sora / Luma',
+    promptLabel: 'Video Prompt',
+    images: [
+      {
+        id: 'dream-bed-ref',
+        url: imgDreamBed,
+        title: 'تختخواب رویایی من.jpg',
+        fileName: 'تختخواب رویایی من.jpg',
+        type: 'reference',
+        caption: 'تصویر رفرنس پروژه: فریم اول و مقیاس تختخواب عظیم، ابعاد بالش‌ها و چهره و لباس دختر'
+      }
+    ],
+    prompt: `ویدیوی فوتورئال عمودی 9:16، با شروع دقیق از تصویر رفرنس. دوربین کاملاً ثابت و بدون هیچگونه حرکت یا زوم.
+
+دختر بهآرامی روی تخت بزرگ قرار میگیرد، سپس روی دستها و زانوهایش به سمت انتهای تخت حرکت میکند. پس از رسیدن به بالشها، بهراحتی پتو را به سمت خودش میکشد و روی پاهایش قرار میدهد.
+
+**حفظ مقیاس تصویر کاملاً ضروری است:** تختخواب باید عظیم باقی بماند. نسبت اندازه دختر به تخت، ارتفاع و عرض تخت و همچنین ابعاد بزرگ بالشها دقیقاً مطابق تصویر رفرنس حفظ شوند. هیچ تغییری در مقیاس تخت یا اندازه بالشها ایجاد نشود.
+
+حرکات بدن کاملاً طبیعی و پیوسته باشند. ظاهر، موهای بلوند، لباس دختر، چیدمان اتاق و نورپردازی تصویر رفرنس حفظ شوند.
+
+بدون متن، بدون موسیقی، بدون تغییر زاویه دوربین و بدون تغییر صحنه. فقط صدای طبیعی محیط و حرکت پارچه.`,
+    parameters: [
+      { label: 'نسبت تصویر ویدیو', value: '9:16 (عمودی)' },
+      { label: 'زاویه و حرکت دوربین', value: 'دوربین کاملاً ثابت (Fixed Camera, No Zoom)' },
+      { label: 'صداگذاری', value: 'صدای طبیعی محیط و حرکت پارچه (بدون موسیقی)' },
+      { label: 'تکنیک هوش مصنوعی', value: 'Image to Video (I2V)' },
+      { label: 'پلتفرم‌های پیشنهادی', value: 'Kling 1.5 / Runway Gen-3 / Sora / Luma' }
+    ],
+    tips: [
+      'تصویر رفرنس «تختخواب رویایی من.jpg» را به عنوان فریم اول (Start Frame) قرار دهید تا هویت دختر، رنگ موی بلوند و نسبت غول‌پیکر تخت دست‌نخورده بماند.',
+      'تاکید روی حفظ مقیاس تخت (Scale consistency) برای جلوگیری از کوچک شدن تختخواب در ابزارهای I2V الزامی است.'
+    ],
+    dateAdded: '۱۴۰۳/۱۲/۱۰',
+    tags: ['تختخواب رویایی من', 'Video Prompt', 'پرامپت ویدیویی', 'Image-to-Video', 'سینمایی', '9:16']
   },
   {
     id: 'crystal-dream-city',

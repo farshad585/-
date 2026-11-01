@@ -540,7 +540,7 @@ export default function Dashboard() {
                         <div className="flex items-center gap-2">
                           {order.isPreOrder && (
                             <span className="bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-full text-[10px] font-bold">
-                              📦 پیش‌فروش (تحویل: {order.preOrderDeliveryDate || 'آذرماه ۱۴۰۵'})
+                              📦 پیش‌فروش (تحویل: {order.preOrderDeliveryDate || 'فروردین ماه ۱۴۰۶'})
                             </span>
                           )}
                           <span className="bg-indigo-50 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full text-[10px] font-bold">

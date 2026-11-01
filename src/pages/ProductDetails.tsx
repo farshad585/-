@@ -408,10 +408,10 @@ export default function ProductDetails() {
               <div className="bg-gradient-to-br from-amber-50/95 via-orange-50/50 to-amber-50/95 border-2 border-amber-300 rounded-2xl p-4.5 space-y-2 text-right shadow-xs">
                 <div className="flex items-center gap-2 text-amber-950 font-black text-sm">
                   <span className="text-lg">📦</span>
-                  <span>تحویل چاپ جدید: آذرماه ۱۴۰۵</span>
+                  <span>تحویل چاپ جدید: فروردین ماه ۱۴۰۶</span>
                 </div>
                 <p className="text-xs text-amber-950 font-medium leading-relaxed">
-                  نسخه فیزیکی این مجموعه در حال حاضر موجود نیست. با ثبت پیش‌خرید، سفارش شما در اولویت چاپ جدید قرار می‌گیرد و آذرماه ۱۴۰۵ برای شما ارسال خواهد شد.
+                  نسخه فیزیکی این مجموعه در حال حاضر موجود نیست. با ثبت پیش‌خرید، سفارش شما در اولویت چاپ جدید قرار می‌گیرد و فروردین ماه ۱۴۰۶ برای شما ارسال خواهد شد.
                 </p>
               </div>
 
@@ -433,7 +433,7 @@ export default function ProductDetails() {
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-right">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-xs">
                   <span className="text-base">⏳</span>
-                  <span>مهلت پیش‌خرید این مرحله: تا پایان شهریور ۱۴۰۵</span>
+                  <span>مهلت پیش‌خرید این مرحله: تا پایان دی ماه ۱۴۰۵</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
                   ظرفیت چاپ این مرحله محدود است و اولویت ارسال با خریدارانی است که زودتر سفارش خود را نهایی کنند.
@@ -669,7 +669,7 @@ export default function ProductDetails() {
                     salePrice: finalPrice,
                     isPreOrder: true
                   };
-                  const finalFormatLabel = `${selectedFormat || 'کیفیت معمولی'} (پیش‌فروش چاپ جدید - ارسال: آذرماه ۱۴۰۵)`;
+                  const finalFormatLabel = `${selectedFormat || 'کیفیت معمولی'} (پیش‌فروش چاپ جدید - ارسال: فروردین ماه ۱۴۰۶)`;
                   handleAddToCartWithDelay(customProduct, finalFormatLabel);
                 }}
                 className="flex-1 py-4 text-xs font-black shadow-md"

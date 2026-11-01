@@ -679,7 +679,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       date: new Date().toLocaleDateString('fa-IR'),
       status: 'pending',
       isPreOrder: hasPreOrderItem ? true : undefined,
-      preOrderDeliveryDate: hasPreOrderItem ? 'آذرماه ۱۴۰۵' : undefined,
+      preOrderDeliveryDate: hasPreOrderItem ? 'فروردین ماه ۱۴۰۶' : undefined,
       items: cart.map((item) => ({
         productId: item.product?.id || ('prod-' + Date.now()),
         title: item.product?.title || 'محصول',
@@ -687,7 +687,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         price: item.product?.salePrice || item.product?.price || 0,
         type: item.product?.type || 'printed',
         isPreOrder: (item.product?.isPreOrder || item.product?.id === '45363' || item.isPreOrder) ? true : undefined,
-        preOrderDeliveryDate: (item.product?.isPreOrder || item.product?.id === '45363' || item.isPreOrder) ? 'آذرماه ۱۴۰۵' : undefined
+        preOrderDeliveryDate: (item.product?.isPreOrder || item.product?.id === '45363' || item.isPreOrder) ? 'فروردین ماه ۱۴۰۶' : undefined
       })),
       subtotal,
       discountAmount,

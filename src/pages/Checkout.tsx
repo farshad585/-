@@ -232,10 +232,10 @@ export default function Checkout() {
             <div className="space-y-2 text-xs text-amber-950">
               <p className="font-bold flex items-center gap-2">
                 <span className="text-base">📦</span>
-                <span>تحویل چاپ جدید: آذرماه ۱۴۰۵</span>
+                <span>تحویل چاپ جدید: فروردین ماه ۱۴۰۶</span>
               </p>
               <p className="text-[11px] text-amber-900 leading-relaxed font-medium">
-                سفارش شما در اولویت چاپ جدید قرار گرفته و به محض چاپ در آذرماه ۱۴۰۵ به نشانی شما ارسال خواهد گردید.
+                سفارش شما در اولویت چاپ جدید قرار گرفته و به محض چاپ در فروردین ماه ۱۴۰۶ به نشانی شما ارسال خواهد گردید.
               </p>
               <div className="bg-white/80 p-3 rounded-xl border border-amber-200 mt-2 space-y-1">
                 <p className="font-bold text-indigo-900 flex items-center gap-1.5 text-xs">
@@ -587,7 +587,7 @@ export default function Checkout() {
                   />
                   <div className="space-y-1">
                     <span className="block text-xs font-bold text-amber-950 leading-relaxed">
-                      می‌دانم که این سفارش به صورت پیش‌فروش است و چاپ جدید در آذرماه ۱۴۰۵ ارسال خواهد شد.
+                      می‌دانم که این سفارش به صورت پیش‌فروش است و چاپ جدید در فروردین ماه ۱۴۰۶ ارسال خواهد شد.
                     </span>
                     <span className="block text-[11px] text-amber-900 leading-relaxed font-medium">
                       نسخه فیزیکی قبلی به اتمام رسیده و با ثبت سفارش در اولویت چاپ جدید و دریافت هدیه تخفیف ۵۰٪ دوره‌های صوتی قرار می‌گیرید.

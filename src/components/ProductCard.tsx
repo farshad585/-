@@ -39,7 +39,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     if (isAdding) return;
     setIsAdding(true);
     setTimeout(() => {
-      const format = isPreOrder ? 'پیش‌فروش چاپ جدید (ارسال: آذرماه ۱۴۰۵)' : undefined;
+      const format = isPreOrder ? 'پیش‌فروش چاپ جدید (ارسال: فروردین ماه ۱۴۰۶)' : undefined;
       const targetProduct = product.id === '45363' 
         ? { ...product, price: 3900000, salePrice: undefined, isPreOrder: true } 
         : product;
