@@ -31,6 +31,8 @@ export interface Product {
   tableOfContents?: string[]; // Table of contents
   isPreOrder?: boolean;    // Pre-order item flag
   preOrderDeliveryDate?: string; // Pre-order expected delivery date (e.g. 'آذر ۱۴۰۵')
+  isArchived?: boolean;    // Hidden/archived product flag for future restoration
+  pricingVersion?: string; // Catalog pricing sync version
   [key: string]: any;
 }
 

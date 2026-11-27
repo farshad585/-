@@ -158,34 +158,43 @@ export default function ProductDetails() {
 
     if (product.id === '45363') { // 4-volume set (Pre-order)
       let basePrice = 3900000;
+      let finalP = 3510000;
       if (selectedFormat.includes('تمام رنگی')) {
         basePrice = 4400000;
+        finalP = 3960000;
       }
-      return { originalPrice: basePrice, finalPrice: basePrice, discountPercent: 0 };
+      return { originalPrice: basePrice, finalPrice: finalP, discountPercent: 10 };
     }
 
     if (product.id === '45398') { // Standalone VIP Consultation product
       let vipFee = 12900000;
-      if (selectedVipConsultation === '60days') vipFee = 18900000;
-      if (selectedVipConsultation === '90days') vipFee = 24900000;
-      return { originalPrice: vipFee, finalPrice: vipFee, discountPercent: 0 };
+      let vipSale = 11610000;
+      if (selectedVipConsultation === '60days') {
+        vipFee = 18900000;
+        vipSale = 17010000;
+      }
+      if (selectedVipConsultation === '90days') {
+        vipFee = 24900000;
+        vipSale = 22410000;
+      }
+      return { originalPrice: vipFee, finalPrice: vipSale, discountPercent: 10 };
     }
 
     if (product.id === '45322') { // Farasouy Reality
       if (selectedFormat.includes('بالک سبک')) {
-        return { originalPrice: 799000, finalPrice: 719100, discountPercent: 10 };
+        return { originalPrice: 799000, finalPrice: 639200, discountPercent: 20 };
       }
       if (selectedFormat.includes('تمام رنگی')) {
-        return { originalPrice: 999000, finalPrice: 899100, discountPercent: 10 };
+        return { originalPrice: 999000, finalPrice: 799200, discountPercent: 20 };
       }
-      return { originalPrice: 599000, finalPrice: 539100, discountPercent: 10 };
+      return { originalPrice: 599000, finalPrice: 479200, discountPercent: 20 };
     }
 
     if (product.id === '45329') { // Creator of Dreams
       if (selectedFormat.includes('تمام رنگی')) {
-        return { originalPrice: 899000, finalPrice: 809100, discountPercent: 10 };
+        return { originalPrice: 899000, finalPrice: 719200, discountPercent: 20 };
       }
-      return { originalPrice: 559000, finalPrice: 503100, discountPercent: 10 };
+      return { originalPrice: 559000, finalPrice: 447200, discountPercent: 20 };
     }
 
     const orig = product.price;
@@ -359,8 +368,8 @@ export default function ProductDetails() {
                 )}
               </div>
               {(product.stock > 0 || product.isPreOrder || product.id === '45363') && discountPercent > 0 && (
-                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[10px] font-black px-3 py-1 rounded-full shadow-xs">
-                  {discountPercent.toLocaleString('fa-IR')}٪ تخفیف
+                <span className="bg-slate-900 text-amber-300 border border-amber-400/50 text-[10px] font-black px-3 py-1 rounded-full shadow-xs">
+                  {discountPercent.toLocaleString('fa-IR')}٪ تخفیف بلک‌فرایدی
                 </span>
               )}
             </div>
@@ -463,7 +472,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت معمولی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ استاندارد کاغذ سوئدی (۴ جلد)</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۳,۹۰۰,۰۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۳,۵۱۰,۰۰۰ تومان</span>
                     </button>
 
                     {/* Quality 2: تمام رنگی */}
@@ -478,7 +487,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت تمام رنگی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ تمام‌رنگی ویژه نفیس (۴ جلد)</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۴,۴۰۰,۰۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۳,۹۶۰,۰۰۰ تومان</span>
                     </button>
                   </>
                 ) : product.id === '45322' ? (
@@ -495,7 +504,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت معمولی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ استاندارد کاغذ سوئدی</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۵۳۹,۱۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۴۷۹,۲۰۰ تومان</span>
                     </button>
 
                     {/* Quality Bulk for 45322 */}
@@ -510,7 +519,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت بالک سبک</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">کاغذ بالک سبک درجه یک</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۷۱۹,۱۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۶۳۹,۲۰۰ تومان</span>
                     </button>
 
                     {/* Quality 2: تمام رنگی */}
@@ -525,7 +534,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت تمام رنگی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ تمام‌رنگی ویژه نفیس</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۸۹۹,۱۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۷۹۹,۲۰۰ تومان</span>
                     </button>
                   </>
                 ) : product.id === '45329' ? (
@@ -542,7 +551,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت معمولی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ استاندارد کاغذ سوئدی</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۵۰۳,۱۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۴۴۷,۲۰۰ تومان</span>
                     </button>
 
                     {/* Quality 2: تمام رنگی */}
@@ -557,7 +566,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت تمام رنگی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ تمام‌رنگی ویژه نفیس</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۸۰۹,۱۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۷۱۹,۲۰۰ تومان</span>
                     </button>
                   </>
                 ) : (
@@ -606,7 +615,8 @@ export default function ProductDetails() {
                     <span className="font-sans font-bold">VIP</span>
                     <span>۳۰ روزه</span>
                   </span>
-                  <span className="text-[11px] text-indigo-700 font-black mt-1 block">۸,۹۰۰,۰۰۰ تومان</span>
+                  <span className="text-[10px] text-slate-400 line-through font-mono mt-1 block">۱۲,۹۰۰,۰۰۰ تومان</span>
+                  <span className="text-[11px] text-indigo-700 font-black block">۱۱,۶۱۰,۰۰۰ تومان</span>
                 </button>
 
                 <button
@@ -623,7 +633,8 @@ export default function ProductDetails() {
                     <span className="font-sans font-bold">VIP</span>
                     <span>۶۰ روزه</span>
                   </span>
-                  <span className="text-[11px] text-indigo-700 font-black mt-1 block">۱۴,۹۰۰,۰۰۰ تومان</span>
+                  <span className="text-[10px] text-slate-400 line-through font-mono mt-1 block">۱۸,۹۰۰,۰۰۰ تومان</span>
+                  <span className="text-[11px] text-indigo-700 font-black block">۱۷,۰۱۰,۰۰۰ تومان</span>
                 </button>
 
                 <button
@@ -640,7 +651,8 @@ export default function ProductDetails() {
                     <span className="font-sans font-bold">VIP</span>
                     <span>۹۰ روزه</span>
                   </span>
-                  <span className="text-[11px] text-indigo-700 font-black mt-1 block">۱۹,۹۰۰,۰۰۰ تومان</span>
+                  <span className="text-[10px] text-slate-400 line-through font-mono mt-1 block">۲۴,۹۰۰,۰۰۰ تومان</span>
+                  <span className="text-[11px] text-indigo-700 font-black block">۲۲,۴۱۰,۰۰۰ تومان</span>
                 </button>
               </div>
             </div>

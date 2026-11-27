@@ -21,8 +21,10 @@ export default function ProductCard({ product }: ProductCardProps) {
   const isPreOrder = product.isPreOrder || product.id === '45363';
   const isOutOfStock = product.stock === 0 && !isPreOrder;
   const currentPrice = product.id === '45363' ? 3900000 : product.price;
-  const currentSalePrice = (isPreOrder || product.id === '45363') ? undefined : product.salePrice;
-  const discountPercent = (currentSalePrice && !isOutOfStock && !isPreOrder)
+  const currentSalePrice = product.salePrice && product.salePrice < currentPrice
+    ? product.salePrice
+    : (product.id === '45363' ? 3510000 : undefined);
+  const discountPercent = (currentSalePrice && !isOutOfStock)
     ? Math.round(((currentPrice - currentSalePrice) / currentPrice) * 100) 
     : 0;
 
@@ -41,7 +43,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     setTimeout(() => {
       const format = isPreOrder ? 'پیش‌فروش چاپ جدید (ارسال: فروردین ماه ۱۴۰۶)' : undefined;
       const targetProduct = product.id === '45363' 
-        ? { ...product, price: 3900000, salePrice: undefined, isPreOrder: true } 
+        ? { ...product, price: currentPrice, salePrice: currentSalePrice, isPreOrder: true } 
         : product;
       addToCart(targetProduct, 1, format);
       setIsAdding(false);
@@ -85,27 +87,31 @@ export default function ProductCard({ product }: ProductCardProps) {
         onClick={handleCardClick}
         className="bg-white rounded-2xl overflow-hidden cursor-pointer border border-[#EEEAF9] hover:border-[#8175CC] transition-all flex flex-col h-full relative shadow-xs hover:shadow-md"
       >
-        {/* Discount Badge */}
-        {discountPercent > 0 && (
-          <span className="absolute top-3 right-3 z-10 bg-[#6557B8] text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs">
-            {discountPercent.toLocaleString('fa-IR')}٪ تخفیف
-          </span>
-        )}
+        {/* Top Badges: Black Friday Discount & Stock/Pre-order */}
+        <div className="absolute top-2.5 inset-x-2.5 z-10 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
+          {discountPercent > 0 ? (
+            <span className="bg-slate-900 text-amber-300 border border-amber-400/50 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs">
+              {discountPercent.toLocaleString('fa-IR')}٪ تخفیف بلک‌فرایدی
+            </span>
+          ) : (
+            <span />
+          )}
 
-        {/* Stock warning or Pre-order */}
-        {isPreOrder ? (
-          <span className="absolute top-3 left-3 z-10 bg-amber-500 text-slate-950 font-black text-[9px] px-2.5 py-0.5 rounded-full shadow-xs">
-            آغاز پیش‌فروش چاپ جدید
-          </span>
-        ) : product.stock > 0 && product.stock <= 5 ? (
-          <span className="absolute top-3 left-3 z-10 bg-amber-600 text-white text-[9px] px-2 py-0.5 rounded-full font-bold shadow-xs">
-            فقط {product.stock.toLocaleString('fa-IR')} عدد باقی مانده!
-          </span>
-        ) : product.stock === 0 ? (
-          <span className="absolute top-3 left-3 z-10 bg-slate-600 text-slate-100 text-[9px] px-2 py-0.5 rounded-full font-medium">
-            ناموجود
-          </span>
-        ) : null}
+          {/* Stock warning or Pre-order */}
+          {isPreOrder ? (
+            <span className="bg-amber-500 text-slate-950 font-black text-[9px] px-2.5 py-0.5 rounded-full shadow-xs">
+              آغاز پیش‌فروش چاپ جدید
+            </span>
+          ) : product.stock > 0 && product.stock <= 5 ? (
+            <span className="bg-amber-600 text-white text-[9px] px-2 py-0.5 rounded-full font-bold shadow-xs">
+              فقط {product.stock.toLocaleString('fa-IR')} عدد باقی مانده!
+            </span>
+          ) : product.stock === 0 ? (
+            <span className="bg-slate-600 text-slate-100 text-[9px] px-2 py-0.5 rounded-full font-medium">
+              ناموجود
+            </span>
+          ) : null}
+        </div>
 
         {/* Image Container with Hover zoom */}
         <div className="relative aspect-3/4 overflow-hidden bg-[#F7F5FC] border-b border-[#EEEAF9]">

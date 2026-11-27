@@ -898,13 +898,41 @@ app.get("/robots.txt", (req, res) => {
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   res.send("User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: https://40gates.ir/sitemap.xml\n");
 });
+var ARCHIVED_PRODUCT_IDS = new Set(["45399"]);
+var CATALOG_PRICING_VERSION = "2026-11-blackfriday-v1";
+function filterArchivedProducts(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((p) => p && p.id && !ARCHIVED_PRODUCT_IDS.has(p.id) && !p.isArchived);
+}
 var serverProductsStore = [];
+var diskProductsBaseline = [];
+function applyCatalogPricingMigration(list) {
+  if (!Array.isArray(list)) return { products: [], changed: false };
+  let changed = false;
+  const updated = list.map((item) => {
+    if (!item || !item.id || item.pricingVersion === CATALOG_PRICING_VERSION) return item;
+    const baseline = diskProductsBaseline.find((b) => b && b.id === item.id);
+    if (baseline) {
+      changed = true;
+      return {
+        ...item,
+        price: baseline.price,
+        salePrice: baseline.salePrice,
+        shortDescription: baseline.shortDescription || item.shortDescription,
+        pricingVersion: CATALOG_PRICING_VERSION
+      };
+    }
+    return item;
+  });
+  return { products: updated, changed };
+}
 try {
   if (fs.existsSync(PRODUCTS_FILE)) {
     const raw = fs.readFileSync(PRODUCTS_FILE, "utf-8");
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
-      serverProductsStore = parsed;
+      diskProductsBaseline = filterArchivedProducts(parsed);
+      serverProductsStore = [...diskProductsBaseline];
     }
   }
 } catch (e) {
@@ -929,25 +957,40 @@ function prioritizeProducts(list) {
 async function syncProductsFromSupabase() {
   const client = getSupabaseClient();
   if (!client) {
-    serverProductsStore = prioritizeProducts(serverProductsStore);
+    serverProductsStore = prioritizeProducts(filterArchivedProducts(serverProductsStore));
     return serverProductsStore;
   }
   try {
     const { data: settingsData, error: settingsError } = await client.from("site_settings").select("value").eq("id", "products_store").single();
     if (!settingsError && settingsData?.value && Array.isArray(settingsData.value) && settingsData.value.length > 0) {
-      serverProductsStore = prioritizeProducts(settingsData.value);
-      saveProductsToDisk(serverProductsStore);
+      const filtered = filterArchivedProducts(settingsData.value);
+      const migrated = applyCatalogPricingMigration(filtered);
+      serverProductsStore = prioritizeProducts(migrated.products);
+      if (filtered.length !== settingsData.value.length || migrated.changed) {
+        persistProductsToSupabase(serverProductsStore).catch(() => {
+        });
+      } else {
+        saveProductsToDisk(serverProductsStore);
+      }
       return serverProductsStore;
     }
     const { data, error } = await client.from("products").select("*");
     if (!error && Array.isArray(data) && data.length > 0) {
-      serverProductsStore = prioritizeProducts(data.map((item) => item.data || item));
-      saveProductsToDisk(serverProductsStore);
+      const mapped = data.map((item) => item.data || item);
+      const filtered = filterArchivedProducts(mapped);
+      const migrated = applyCatalogPricingMigration(filtered);
+      serverProductsStore = prioritizeProducts(migrated.products);
+      if (filtered.length !== mapped.length || migrated.changed) {
+        persistProductsToSupabase(serverProductsStore).catch(() => {
+        });
+      } else {
+        saveProductsToDisk(serverProductsStore);
+      }
     }
   } catch (e) {
     console.warn("Supabase products sync warn:", e);
   }
-  serverProductsStore = prioritizeProducts(serverProductsStore);
+  serverProductsStore = prioritizeProducts(filterArchivedProducts(serverProductsStore));
   return serverProductsStore;
 }
 async function persistProductsToSupabase(productsList) {
@@ -1120,9 +1163,10 @@ app.post("/api/products", async (req, res) => {
   try {
     const { products: newProducts, product: singleProduct } = req.body;
     if (Array.isArray(newProducts) && newProducts.length > 0) {
-      serverProductsStore = newProducts;
-      persistProductsToSupabase(newProducts).catch((e) => console.warn("Products persist warn:", e));
-    } else if (singleProduct && singleProduct.id) {
+      const cleaned = filterArchivedProducts(newProducts);
+      serverProductsStore = cleaned;
+      persistProductsToSupabase(cleaned).catch((e) => console.warn("Products persist warn:", e));
+    } else if (singleProduct && singleProduct.id && !ARCHIVED_PRODUCT_IDS.has(singleProduct.id) && !singleProduct.isArchived) {
       const idx = serverProductsStore.findIndex((p) => p.id === singleProduct.id);
       if (idx >= 0) {
         serverProductsStore[idx] = { ...serverProductsStore[idx], ...singleProduct };

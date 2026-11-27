@@ -5,7 +5,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, CartItem, Order, UserProfile } from '../types';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS, ARCHIVED_PRODUCT_IDS, CATALOG_PRICING_VERSION } from '../data/products';
 import { sendWelcomeEmail } from '../utils/emailApi';
 
 interface AppContextType {
@@ -145,7 +145,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const seenIds = new Set<string>();
 
           for (const item of parsed) {
-            if (!item || !item.id) continue;
+            if (!item || !item.id || ARCHIVED_PRODUCT_IDS.has(item.id) || item.isArchived) continue;
             const catalogItem = PRODUCTS.find((p) => p.id === item.id);
             if (catalogItem) {
               orderedList.push({
@@ -153,6 +153,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 ...item,
                 price: catalogItem.price,
                 salePrice: catalogItem.salePrice,
+                pricingVersion: CATALOG_PRICING_VERSION,
                 isPreOrder: catalogItem.isPreOrder,
                 preOrderDeliveryDate: catalogItem.preOrderDeliveryDate,
                 stock: catalogItem.stock === 0 ? 0 : (item.stock ?? catalogItem.stock),
@@ -200,19 +201,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const seenIds = new Set<string>();
 
           for (const item of data.products) {
-            if (!item || !item.id) continue;
+            if (!item || !item.id || ARCHIVED_PRODUCT_IDS.has(item.id) || item.isArchived) continue;
             const catalogItem = PRODUCTS.find((p) => p.id === item.id);
             if (catalogItem) {
+              const isPricingCurrent = item.pricingVersion === CATALOG_PRICING_VERSION;
               orderedList.push({
                 ...catalogItem,
                 ...item,
-                price: typeof item.price === 'number' ? item.price : catalogItem.price,
-                salePrice: typeof item.salePrice === 'number' ? item.salePrice : catalogItem.salePrice,
+                price: isPricingCurrent && typeof item.price === 'number' ? item.price : catalogItem.price,
+                salePrice: isPricingCurrent && typeof item.salePrice === 'number' ? item.salePrice : catalogItem.salePrice,
+                pricingVersion: CATALOG_PRICING_VERSION,
                 stock: typeof item.stock === 'number' ? item.stock : catalogItem.stock,
                 title: item.title || catalogItem.title,
                 englishTitle: item.englishTitle || catalogItem.englishTitle,
                 description: item.description || catalogItem.description,
-                shortDescription: item.shortDescription || catalogItem.shortDescription,
+                shortDescription: isPricingCurrent ? (item.shortDescription || catalogItem.shortDescription) : catalogItem.shortDescription,
                 images: (Array.isArray(item.images) && item.images.length > 0) ? item.images : catalogItem.images,
                 tags: (Array.isArray(item.tags) && item.tags.length > 0) ? item.tags : catalogItem.tags,
                 duration: item.duration || catalogItem.duration,
@@ -460,6 +463,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setCurrentPageReal('vip');
         } else if (hash.startsWith('product/')) {
           const pid = hash.split('product/')[1];
+          if (ARCHIVED_PRODUCT_IDS.has(pid)) {
+            setSelectedProductId(null);
+            setCurrentPageReal('shop');
+            return;
+          }
           setSelectedProductId(pid);
           if (pid === '45398') {
             setCurrentPageReal('vip');
@@ -506,13 +514,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const storedCart = localStorage.getItem('40gates_cart');
-      if (storedCart) setCart(JSON.parse(storedCart));
+      if (storedCart) {
+        const parsedCart = JSON.parse(storedCart);
+        if (Array.isArray(parsedCart)) {
+          setCart(parsedCart.filter((item: any) => !ARCHIVED_PRODUCT_IDS.has(item?.product?.id)));
+        }
+      }
 
       const storedWishlist = localStorage.getItem('40gates_wishlist');
-      if (storedWishlist) setWishlist(JSON.parse(storedWishlist));
+      if (storedWishlist) {
+        const parsedWishlist = JSON.parse(storedWishlist);
+        if (Array.isArray(parsedWishlist)) {
+          setWishlist(parsedWishlist.filter((id: string) => !ARCHIVED_PRODUCT_IDS.has(id)));
+        }
+      }
 
       const storedRecent = localStorage.getItem('40gates_recently_viewed');
-      if (storedRecent) setRecentlyViewed(JSON.parse(storedRecent));
+      if (storedRecent) {
+        const parsedRecent = JSON.parse(storedRecent);
+        if (Array.isArray(parsedRecent)) {
+          setRecentlyViewed(parsedRecent.filter((id: string) => !ARCHIVED_PRODUCT_IDS.has(id)));
+        }
+      }
 
       const storedProfile = localStorage.getItem('40gates_profile');
       if (storedProfile) setUserProfile(JSON.parse(storedProfile));

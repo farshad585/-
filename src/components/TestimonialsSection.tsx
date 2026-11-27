@@ -7,7 +7,7 @@ import React, { useState, useMemo } from 'react';
 import { Star, CheckCircle, ShieldCheck, Award, MessageSquare, ThumbsUp, Sparkles, Heart, Search } from 'lucide-react';
 import { ALL_REVIEWS } from '../data/reviewsData';
 import { TESTIMONIALS } from '../data/testimonials';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS, ARCHIVED_PRODUCT_IDS } from '../data/products';
 
 const sanitizeText = (str: string) => {
   return str
@@ -65,14 +65,14 @@ export default function TestimonialsSection() {
       };
     });
 
-    let list = [...mappedTestimonials, ...ALL_REVIEWS.filter(r => r.comment && r.comment.length > 15)];
+    let list = [...mappedTestimonials, ...ALL_REVIEWS.filter(r => r.comment && r.comment.length > 15 && !ARCHIVED_PRODUCT_IDS.has(r.productId))];
 
     if (selectedCategory === 'books') {
       list = list.filter(r => ['45375', '45363', '45377', '45378', '45379', '45391', '45392', '45393', '45394'].includes(r.productId));
     } else if (selectedCategory === 'audio') {
       list = list.filter(r => ['45388', '45390', '45389'].includes(r.productId));
     } else if (selectedCategory === 'vip') {
-      list = list.filter(r => r.productId === '45399' || r.comment.includes('مشاوره') || r.comment.includes('تلگرام'));
+      list = list.filter(r => r.productId === '45398' || r.comment.includes('مشاوره') || r.comment.includes('تلگرام'));
     } else if (selectedCategory === 'novels') {
       list = list.filter(r => ['45380', '45382', '45384'].includes(r.productId));
     }

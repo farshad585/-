@@ -560,9 +560,15 @@ export default function Home() {
 
             <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center gap-4">
               <div className="w-full bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 text-center space-y-2">
+                <span className="inline-block bg-slate-950/90 text-amber-300 border border-amber-400/50 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                  ۱۰٪ تخفیف بلک‌فرایدی
+                </span>
                 <span className="text-xs text-purple-200 block">شروع پلن‌ها از:</span>
+                <span className="text-xs text-slate-300 line-through font-mono block">
+                  ۱۲,۹۰۰,۰۰۰ تومان
+                </span>
                 <div className="text-2xl md:text-3xl font-black text-amber-300">
-                  ۸,۹۰۰,۰۰۰ <span className="text-xs text-white">تومان</span>
+                  ۱۱,۶۱۰,۰۰۰ <span className="text-xs text-white">تومان</span>
                 </div>
                 <span className="text-[11px] text-slate-300 block">ظرفیت محدود ماه جاری</span>
               </div>
@@ -590,8 +596,12 @@ export default function Home() {
             <p className="text-xs md:text-sm text-slate-700 leading-relaxed">
               این دوره آموزشی حاصل بیست سال تجربه، آموزش و پژوهش بر موضوع برنامه‌ریزی ذهن و رویابینی آگاهانه است. با ثبت پیش‌خرید در اولویت چاپ جدید (ارسال: فروردین ماه ۱۴۰۶) و دریافت هدیه ویژه ۵۰٪ تخفیف دوره‌های صوتی قرار گیرید.
             </p>
-            <div className="flex gap-4 items-center pt-2">
-              <span className="text-lg font-bold text-[#5243B2]">۳,۹۰۰,۰۰۰ تومان</span>
+            <div className="flex flex-wrap gap-3 items-center pt-2">
+              <span className="text-xs text-slate-400 line-through font-mono">۳,۹۰۰,۰۰۰ تومان</span>
+              <span className="text-lg font-bold text-[#5243B2]">۳,۵۱۰,۰۰۰ تومان</span>
+              <span className="bg-slate-900 text-amber-300 border border-amber-400/50 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                ۱۰٪ تخفیف بلک‌فرایدی
+              </span>
             </div>
           </div>
 
