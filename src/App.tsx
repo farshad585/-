@@ -6,7 +6,6 @@
 import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import GoftinoWidget from './components/GoftinoWidget';
 import OnlineVisitorsIndicator from './components/OnlineVisitorsIndicator';
 import { PwaInstallPrompt } from './components/PwaInstallPrompt';
 import { AddToCartDrawer } from './components/AddToCartDrawer';
@@ -106,9 +105,6 @@ function MainAppContent() {
 
       {/* Bottom Footer */}
       <Footer />
-
-      {/* Goftino Live Chat Widget */}
-      <GoftinoWidget />
 
       {/* Floating Online Visitors Indicator */}
       <OnlineVisitorsIndicator />
