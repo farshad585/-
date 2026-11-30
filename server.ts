@@ -1297,9 +1297,12 @@ app.post('/api/orders', async (req, res) => {
     `).join('');
 
     // 1. Send confirmation email to Customer (if email is provided)
+    let customerSent = false;
+    let adminSent = false;
+
     if (custEmail) {
       try {
-        await sendMailSafely({
+        const custRes = await sendMailSafely({
           to: custEmail,
           subject: `🛒 تایید ثبت سفارش #${order.id} - آکادمی ۴۰ دروازه`,
           html: `
@@ -1307,11 +1310,11 @@ app.post('/api/orders', async (req, res) => {
               <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
                 <div style="background: linear-gradient(135deg, #1e1b4b, #312e81, #4c1d95); padding: 25px 20px; text-align: center; color: #ffffff;">
                   <h1 style="margin: 0; font-size: 20px; color: #fbbf24;">تایید ثبت سفارش - آکادمی ۴۰ دروازه</h1>
-                  <p style="margin: 6px 0 0 0; font-size: 12px; color: #e0e7ff;">شماره سفارش: ${order.id}</p>
+                  <p style="margin: 6px 0 0 0; font-size: 12px; color: #e0e7ff;">شماره سفارش: ${escapeHtml(order.id)}</p>
                 </div>
                 <div style="padding: 25px; font-size: 13px; line-height: 1.8;">
-                  <p>سلام <strong>${custName || 'هنرجوی گرامی'}</strong> عزیز،</p>
-                  <p>سفارش شما با شماره <strong>#${order.id}</strong> با موفقیت ثبت شد و در مرحله پردازش قرار گرفت.</p>
+                  <p>سلام <strong>${escapeHtml(custName || 'هنرجوی گرامی')}</strong> عزیز،</p>
+                  <p>سفارش شما با شماره <strong>#${escapeHtml(order.id)}</strong> با موفقیت ثبت شد و در مرحله پردازش قرار گرفت.</p>
                   <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
                     <thead>
                       <tr style="background-color: #f8fafc; border-bottom: 2px solid #cbd5e1;">
@@ -1337,6 +1340,7 @@ app.post('/api/orders', async (req, res) => {
             </div>
           `
         }, 'order-customer');
+        customerSent = custRes.success;
       } catch (e) {
         console.warn('Customer order email err:', e);
       }
@@ -1344,34 +1348,37 @@ app.post('/api/orders', async (req, res) => {
 
     // 2. Send distinct notification email to Admin
     try {
-      await sendMailSafely({
+      const admRes = await sendMailSafely({
         to: adminEmail,
         subject: `🔔 سفارش جدید ثبت شد #${order.id} - ${totalAmount.toLocaleString('fa-IR')} تومان`,
         html: `
           <div dir="rtl" style="font-family: Tahoma, Arial, sans-serif; padding: 25px; background: #0f172a; color: #f8fafc; border-radius: 12px;">
             <h2 style="color: #38bdf8; margin-top: 0;">🛒 سفارش جدید در وب‌سایت ثبت شد!</h2>
-            <p><strong>شماره سفارش:</strong> ${order.id}</p>
-            <p><strong>نام خریدار:</strong> ${custName || 'نامشخص'}</p>
-            <p><strong>ایمیل خریدار:</strong> ${custEmail || 'ثبت نشده'}</p>
-            <p><strong>تلفن خریدار:</strong> ${custPhone || '-'}</p>
+            <p><strong>شماره سفارش:</strong> ${escapeHtml(order.id)}</p>
+            <p><strong>نام خریدار:</strong> ${escapeHtml(custName || 'نامشخص')}</p>
+            <p><strong>ایمیل خریدار:</strong> ${escapeHtml(custEmail || 'ثبت نشده')}</p>
+            <p><strong>تلفن خریدار:</strong> ${escapeHtml(custPhone || '-')}</p>
             <p><strong>مبلغ کل:</strong> ${totalAmount.toLocaleString('fa-IR')} تومان</p>
-            <p><strong>آدرس:</strong> ${order.shippingAddress?.address || 'دیجیتال / آنلاین'}</p>
+            <p><strong>آدرس:</strong> ${escapeHtml(order.shippingAddress?.address || 'دیجیتال / آنلاین')}</p>
             <hr style="border-color: #334155; margin: 15px 0;"/>
             <h4 style="color: #fbbf24; margin: 0 0 10px 0;">اقلام سفارش:</h4>
             <ul>
-              ${items.map((i: any) => `<li>${i.title || 'محصول'} - ${i.quantity || 1} عدد (${((i.price || 0) * (i.quantity || 1)).toLocaleString('fa-IR')} تومان)</li>`).join('')}
+              ${items.map((i: any) => `<li>${escapeHtml(i.title || 'محصول')} - ${i.quantity || 1} عدد (${((i.price || 0) * (i.quantity || 1)).toLocaleString('fa-IR')} تومان)</li>`).join('')}
             </ul>
           </div>
         `
       }, 'order-admin-notify');
+      adminSent = admRes.success;
     } catch (e) {
       console.warn('Admin order email err:', e);
     }
 
-    // Mark email event as sent and sync to Supabase
-    markEmailAsSent(eventKey, Date.now(), getSupabaseClient());
+    // Mark email event as sent only if delivery actually succeeded
+    if (customerSent || adminSent) {
+      markEmailAsSent(eventKey, Date.now(), getSupabaseClient());
+    }
 
-    res.json({ success: true, orders: serverOrdersStore });
+    res.json({ success: true, orders: serverOrdersStore, emailSent: customerSent || adminSent });
   } catch (e: any) {
     res.status(500).json({ success: false, error: 'خطا در ثبت سفارش در سرور' });
   }
@@ -2556,8 +2563,11 @@ app.post('/api/email/order-created', async (req, res) => {
       html: ownerHtml,
     }, 'order-admin');
 
-    // Mark email event as sent
-    markEmailAsSent(eventKey, Date.now(), getSupabaseClient());
+    // Mark email event as sent only when Resend succeeds
+    const anyOrderEmailSent = customerResult.success || adminResult.success;
+    if (anyOrderEmailSent) {
+      markEmailAsSent(eventKey, Date.now(), getSupabaseClient());
+    }
 
     // Store order in server memory store
     if (order && order.id) {
@@ -2570,8 +2580,9 @@ app.post('/api/email/order-created', async (req, res) => {
     }
 
     return res.json({ 
-      success: true, 
-      message: 'سفارش ثبت و پردازش گردید.',
+      success: anyOrderEmailSent,
+      emailSent: anyOrderEmailSent,
+      message: anyOrderEmailSent ? 'سفارش ثبت و ایمیل با موفقیت ارسال گردید.' : (customerResult.error || adminResult.error || 'خطا در ارسال ایمیل سفارش.'),
       customerStatus: customerResult.status,
       adminStatus: adminResult.status
     });
@@ -2661,12 +2672,16 @@ app.post('/api/email/order-status', async (req, res) => {
       html: htmlContent,
     }, 'order-status');
 
-    // Mark email event as sent
-    markEmailAsSent(statusEventKey, Date.now(), getSupabaseClient());
+    // Mark email event as sent only when Resend succeeds
+    if (statusEmailResult.success) {
+      markEmailAsSent(statusEventKey, Date.now(), getSupabaseClient());
+    }
 
     return res.json({ 
-      success: true, 
-      message: 'بروزرسانی وضعیت سفارش پردازش شد.',
+      success: statusEmailResult.success,
+      emailSent: statusEmailResult.success,
+      error: statusEmailResult.error,
+      message: statusEmailResult.success ? 'بروزرسانی وضعیت سفارش ارسال شد.' : (statusEmailResult.error || 'خطا در ارسال ایمیل وضعیت سفارش.'),
       status: statusEmailResult.status
     });
   } catch (err: any) {

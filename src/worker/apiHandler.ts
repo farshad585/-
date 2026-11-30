@@ -45,6 +45,7 @@ import {
   buildTestEmailHtml,
   buildWelcomeEmailHtml,
   escapeHtml,
+  normalizeResendFromEmail,
   resolveResendConfig,
   sanitizeErrorLog,
   sendMailWithResend,
@@ -1094,8 +1095,9 @@ export async function handleWorkerApiRequest(
       }
 
       const resendCfg = await resolveResendConfig(env, supabase);
+      let custResult: { success: boolean } | null = null;
       if (custEmail) {
-        await sendMailWithResend(
+        custResult = await sendMailWithResend(
           env,
           supabase,
           {
@@ -1109,7 +1111,7 @@ export async function handleWorkerApiRequest(
       }
 
       const totalAmount = Number(order.totalAmount || 0);
-      await sendMailWithResend(
+      const admResult = await sendMailWithResend(
         env,
         supabase,
         {
@@ -1121,10 +1123,13 @@ export async function handleWorkerApiRequest(
         ctx
       );
 
-      markEmailAsSent(eventKey, Date.now(), supabase);
-      runInBackground(ctx, syncRateLimiterToSupabase(supabase, true));
+      const anyEmailSent = Boolean(custResult?.success || admResult.success);
+      if (anyEmailSent) {
+        markEmailAsSent(eventKey, Date.now(), supabase);
+        runInBackground(ctx, syncRateLimiterToSupabase(supabase, true));
+      }
 
-      return jsonResponse(request, { success: true, orders: ordersCache });
+      return jsonResponse(request, { success: true, orders: ordersCache, emailSent: anyEmailSent });
     }
   }
 
@@ -1642,12 +1647,13 @@ export async function handleWorkerApiRequest(
         (typeof body.gmailPass === 'string' && body.gmailPass.startsWith('re_') ? body.gmailPass : '') ||
         ''
     ).trim();
-    const newFromEmail = String(
+    const rawFromEmail = String(
       body.resendFromEmail ||
         body.fromEmail ||
         (typeof body.gmailUser === 'string' && !body.gmailUser.includes('@gmail.com') ? body.gmailUser : '') ||
         ''
     ).trim();
+    const newFromEmail = rawFromEmail ? normalizeResendFromEmail(rawFromEmail) : '';
     const newAdminEmail = String(body.adminEmail || '').trim();
 
     const updated = {

@@ -41,6 +41,22 @@ const DEFAULT_ADMIN_EMAIL = '40gates.main@gmail.com';
 const MAX_STORED_EMAIL_LOGS = 100;
 const RESEND_EMAIL_EXTRACT_RE = /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+/;
 
+async function withTimeout<T>(promise: PromiseLike<T>, ms: number, fallback: T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      Promise.resolve(promise),
+      new Promise<T>((resolve) => {
+        timer = setTimeout(() => resolve(fallback), ms);
+      }),
+    ]);
+  } catch {
+    return fallback;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 export function normalizeResendFromEmail(raw?: string | null): string {
   if (!raw || typeof raw !== 'string') return DEFAULT_FROM_EMAIL;
   const cleaned = raw
@@ -141,11 +157,12 @@ export async function resolveResendConfig(
 
   if (supabase && (!apiKey || !workerResendRuntimeCache.fromEmail || !workerResendRuntimeCache.adminEmail)) {
     try {
-      const { data } = await supabase
-        .from('site_settings')
-        .select('value')
-        .eq('id', 'email_config')
-        .single();
+      const res = await withTimeout<any>(
+        supabase.from('site_settings').select('value').eq('id', 'email_config').single(),
+        2500,
+        { data: null }
+      );
+      const data = res?.data;
 
       if (data?.value && typeof data.value === 'object') {
         const val = data.value as Record<string, unknown>;
@@ -175,11 +192,12 @@ export async function syncEmailLogsFromSupabase(
 ): Promise<EmailLogItem[]> {
   if (!supabase) return workerEmailLogsCache;
   try {
-    const { data, error } = await supabase
-      .from('site_settings')
-      .select('value')
-      .eq('id', 'email_logs_store')
-      .single();
+    const res = await withTimeout<any>(
+      supabase.from('site_settings').select('value').eq('id', 'email_logs_store').single(),
+      2500,
+      { data: null, error: true }
+    );
+    const { data, error } = res || {};
 
     if (!error && data?.value && Array.isArray(data.value)) {
       const merged = [...workerEmailLogsCache];
