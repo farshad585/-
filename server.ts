@@ -110,11 +110,70 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+const DEFAULT_RESEND_FROM_EMAIL = 'Academy 40 Gates <onboarding@resend.dev>';
+const RESEND_EMAIL_EXTRACT_RE = /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+/;
+
+export function normalizeResendFromEmail(raw?: string | null): string {
+  if (!raw || typeof raw !== 'string') return DEFAULT_RESEND_FROM_EMAIL;
+  const cleaned = raw
+    .replace(/[\r\n]+/g, ' ')
+    .trim()
+    .replace(/^['"`]+|['"`]+$/g, '')
+    .trim();
+
+  if (!cleaned) return DEFAULT_RESEND_FROM_EMAIL;
+
+  const angleMatch = cleaned.match(/^(.*?)<\s*([^<>@\s]+@[^<>@\s]+\.[^<>@\s]+)\s*>$/);
+  if (angleMatch) {
+    const rawName = angleMatch[1].trim().replace(/^['"]+|['"]+$/g, '').replace(/[<>"]/g, '').trim();
+    const email = angleMatch[2].trim();
+    if (!RESEND_EMAIL_EXTRACT_RE.test(email)) return DEFAULT_RESEND_FROM_EMAIL;
+    const safeName = rawName && /^[\x20-\x7E]+$/.test(rawName) ? rawName : 'Academy 40 Gates';
+    return `${safeName} <${email}>`;
+  }
+
+  const emailMatch = cleaned.match(RESEND_EMAIL_EXTRACT_RE);
+  if (emailMatch && emailMatch[0]) {
+    const email = emailMatch[0].trim();
+    const prefix = cleaned
+      .slice(0, cleaned.indexOf(email))
+      .trim()
+      .replace(/^['"]+|['"]+$/g, '')
+      .replace(/[<>"]/g, '')
+      .trim();
+    const safeName = prefix && /^[\x20-\x7E]+$/.test(prefix) ? prefix : 'Academy 40 Gates';
+    return `${safeName} <${email}>`;
+  }
+
+  return DEFAULT_RESEND_FROM_EMAIL;
+}
+
+async function withTimeout<T>(promise: PromiseLike<T>, ms: number, fallback: T): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    return await Promise.race([
+      Promise.resolve(promise),
+      new Promise<T>((resolve) => {
+        timer = setTimeout(() => resolve(fallback), ms);
+      }),
+    ]);
+  } catch {
+    return fallback;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 async function syncEmailLogsFromSupabase(): Promise<EmailLogItem[]> {
   const client = getSupabaseClient();
   if (!client) return emailLogs;
   try {
-    const { data, error } = await client.from('site_settings').select('value').eq('id', 'email_logs_store').single();
+    const res = await withTimeout<any>(
+      client.from('site_settings').select('value').eq('id', 'email_logs_store').single(),
+      1800,
+      { data: null, error: true }
+    );
+    const { data, error } = res || {};
     if (!error && data?.value && Array.isArray(data.value)) {
       for (const item of data.value) {
         if (item && item.id && !emailLogs.some(e => e.id === item.id)) {
@@ -140,11 +199,15 @@ async function pushEmailLog(item: EmailLogItem) {
   const client = getSupabaseClient();
   if (!client) return;
   try {
-    await client.from('site_settings').upsert({
-      id: 'email_logs_store',
-      value: emailLogs.slice(0, 100),
-      updated_at: new Date().toISOString()
-    });
+    await withTimeout(
+      client.from('site_settings').upsert({
+        id: 'email_logs_store',
+        value: emailLogs.slice(0, 100),
+        updated_at: new Date().toISOString()
+      }),
+      1500,
+      null
+    );
   } catch (e) {
     // non-fatal
   }
@@ -170,7 +233,7 @@ export interface SendMailResult {
 // Global Memory Stores and Settings for Resend Email Delivery
 export const runtimeResendConfig = {
   apiKey: (process.env.RESEND_API_KEY || '').trim(),
-  fromEmail: (process.env.RESEND_FROM_EMAIL || 'Academy 40 Gates <onboarding@resend.dev>').trim(),
+  fromEmail: normalizeResendFromEmail(process.env.RESEND_FROM_EMAIL),
   adminEmail: (process.env.ADMIN_EMAIL || '40gates.main@gmail.com').trim()
 };
 
@@ -213,7 +276,7 @@ export async function sendMailSafely(
   type: string = 'general'
 ): Promise<SendMailResult> {
   let apiKey = (runtimeResendConfig.apiKey || process.env.RESEND_API_KEY || '').trim();
-  let fromEmail = (runtimeResendConfig.fromEmail || process.env.RESEND_FROM_EMAIL || 'Academy 40 Gates <onboarding@resend.dev>').trim();
+  let fromEmail = normalizeResendFromEmail(runtimeResendConfig.fromEmail || process.env.RESEND_FROM_EMAIL);
   let adminEmail = (runtimeResendConfig.adminEmail || process.env.ADMIN_EMAIL || '40gates.main@gmail.com').trim();
 
   // On Vercel Serverless, if memory config is missing apiKey, attempt loading from Supabase DB site_settings
@@ -221,10 +284,15 @@ export async function sendMailSafely(
     try {
       const client = getSupabaseClient();
       if (client) {
-        const { data } = await client.from('site_settings').select('value').eq('id', 'email_config').single();
+        const res = await withTimeout<any>(
+          client.from('site_settings').select('value').eq('id', 'email_config').single(),
+          1800,
+          { data: null }
+        );
+        const data = res?.data;
         if (data && data.value) {
           if (!apiKey && data.value.apiKey) apiKey = String(data.value.apiKey).trim();
-          if (data.value.fromEmail) fromEmail = String(data.value.fromEmail).trim();
+          if (data.value.fromEmail) fromEmail = normalizeResendFromEmail(String(data.value.fromEmail));
           if (data.value.adminEmail) adminEmail = String(data.value.adminEmail).trim();
           runtimeResendConfig.apiKey = apiKey;
           runtimeResendConfig.fromEmail = fromEmail;
@@ -240,13 +308,13 @@ export async function sendMailSafely(
   const cleanTo = toList.map(t => String(t || '').trim()).filter(Boolean);
   const toDisplay = cleanTo.join(', ');
   const subject = String(options.subject || '');
-  const sender = options.from || fromEmail || 'Academy 40 Gates <onboarding@resend.dev>';
+  const sender = normalizeResendFromEmail(options.from || fromEmail);
   const replyTo = options.replyTo || adminEmail;
 
   if (apiKey) {
     try {
       const resend = new Resend(apiKey);
-      const { data, error } = await resend.emails.send({
+      let { data, error } = await resend.emails.send({
         from: sender,
         to: cleanTo,
         subject,
@@ -254,6 +322,19 @@ export async function sendMailSafely(
         text: options.text,
         replyTo: replyTo,
       });
+
+      if (error && /invalid `from` field/i.test(error.message || '') && sender !== DEFAULT_RESEND_FROM_EMAIL) {
+        const retryRes = await resend.emails.send({
+          from: DEFAULT_RESEND_FROM_EMAIL,
+          to: cleanTo,
+          subject,
+          html: options.html || `<div dir="rtl">${options.text || ''}</div>`,
+          text: options.text,
+          replyTo: replyTo,
+        });
+        data = retryRes.data;
+        error = retryRes.error;
+      }
 
       if (error) {
         const rawErrMsg = error.message || JSON.stringify(error);
@@ -1650,7 +1731,7 @@ app.get('/api/admin/settings', requireAdminAuth, async (req, res) => {
   const { adminEmail } = getAdminConfig();
   const activeAdminEmail = runtimeResendConfig.adminEmail || adminEmail;
   const isResendConfigured = Boolean(runtimeResendConfig.apiKey || process.env.RESEND_API_KEY);
-  const fromEmail = runtimeResendConfig.fromEmail || process.env.RESEND_FROM_EMAIL || 'آکادمی ۴۰ دروازه <onboarding@resend.dev>';
+  const fromEmail = normalizeResendFromEmail(runtimeResendConfig.fromEmail || process.env.RESEND_FROM_EMAIL);
   const totpInfo = await getAdminTotpSecret(undefined, getSupabaseClient());
 
   res.json({
@@ -1681,7 +1762,8 @@ const handleUpdateEmailConfig = async (req: express.Request, res: express.Respon
     
     // Accept either Resend specific params or legacy alias keys
     const newApiKey = (resendApiKey || apiKey || (gmailPass && gmailPass.startsWith('re_') ? gmailPass : '') || '').trim();
-    const newFromEmail = (resendFromEmail || fromEmail || (gmailUser && !gmailUser.includes('@gmail.com') ? gmailUser : '') || '').trim();
+    const rawFromEmail = (resendFromEmail || fromEmail || (gmailUser && !gmailUser.includes('@gmail.com') ? gmailUser : '') || '').trim();
+    const newFromEmail = rawFromEmail ? normalizeResendFromEmail(rawFromEmail) : '';
     const newAdminEmail = (adminEmail || '').trim();
 
     if (newApiKey) runtimeResendConfig.apiKey = newApiKey;

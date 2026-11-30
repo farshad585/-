@@ -39,6 +39,42 @@ export interface ResendResolvedConfig {
 const DEFAULT_FROM_EMAIL = 'Academy 40 Gates <onboarding@resend.dev>';
 const DEFAULT_ADMIN_EMAIL = '40gates.main@gmail.com';
 const MAX_STORED_EMAIL_LOGS = 100;
+const RESEND_EMAIL_EXTRACT_RE = /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+/;
+
+export function normalizeResendFromEmail(raw?: string | null): string {
+  if (!raw || typeof raw !== 'string') return DEFAULT_FROM_EMAIL;
+  const cleaned = raw
+    .replace(/[\r\n]+/g, ' ')
+    .trim()
+    .replace(/^['"`]+|['"`]+$/g, '')
+    .trim();
+
+  if (!cleaned) return DEFAULT_FROM_EMAIL;
+
+  const angleMatch = cleaned.match(/^(.*?)<\s*([^<>@\s]+@[^<>@\s]+\.[^<>@\s]+)\s*>$/);
+  if (angleMatch) {
+    const rawName = angleMatch[1].trim().replace(/^['"]+|['"]+$/g, '').replace(/[<>"]/g, '').trim();
+    const email = angleMatch[2].trim();
+    if (!RESEND_EMAIL_EXTRACT_RE.test(email)) return DEFAULT_FROM_EMAIL;
+    const safeName = rawName && /^[\x20-\x7E]+$/.test(rawName) ? rawName : 'Academy 40 Gates';
+    return `${safeName} <${email}>`;
+  }
+
+  const emailMatch = cleaned.match(RESEND_EMAIL_EXTRACT_RE);
+  if (emailMatch && emailMatch[0]) {
+    const email = emailMatch[0].trim();
+    const prefix = cleaned
+      .slice(0, cleaned.indexOf(email))
+      .trim()
+      .replace(/^['"]+|['"]+$/g, '')
+      .replace(/[<>"]/g, '')
+      .trim();
+    const safeName = prefix && /^[\x20-\x7E]+$/.test(prefix) ? prefix : 'Academy 40 Gates';
+    return `${safeName} <${email}>`;
+  }
+
+  return DEFAULT_FROM_EMAIL;
+}
 
 export const workerResendRuntimeCache: Partial<ResendResolvedConfig> = {};
 let workerEmailLogsCache: EmailLogItem[] = [];
@@ -96,11 +132,7 @@ export async function resolveResendConfig(
   supabase: SupabaseClient | null
 ): Promise<ResendResolvedConfig> {
   let apiKey = (workerResendRuntimeCache.apiKey || env.RESEND_API_KEY || '').trim();
-  let fromEmail = (
-    workerResendRuntimeCache.fromEmail ||
-    env.RESEND_FROM_EMAIL ||
-    DEFAULT_FROM_EMAIL
-  ).trim();
+  let fromEmail = normalizeResendFromEmail(workerResendRuntimeCache.fromEmail || env.RESEND_FROM_EMAIL);
   let adminEmail = (
     workerResendRuntimeCache.adminEmail ||
     env.ADMIN_EMAIL ||
@@ -121,7 +153,7 @@ export async function resolveResendConfig(
           apiKey = val.apiKey.trim();
         }
         if (typeof val.fromEmail === 'string' && val.fromEmail.trim() && !env.RESEND_FROM_EMAIL) {
-          fromEmail = val.fromEmail.trim();
+          fromEmail = normalizeResendFromEmail(val.fromEmail);
         }
         if (typeof val.adminEmail === 'string' && val.adminEmail.trim() && !env.ADMIN_EMAIL) {
           adminEmail = val.adminEmail.trim();
@@ -233,7 +265,7 @@ export async function sendMailWithResend(
   const cleanTo = toList.map((t) => String(t || '').trim()).filter(Boolean);
   const toDisplay = cleanTo.join(', ');
   const subject = String(options.subject || '').trim();
-  const sender = (options.from || fromEmail || DEFAULT_FROM_EMAIL).trim();
+  const sender = normalizeResendFromEmail(options.from || fromEmail);
   const replyTo = (options.replyTo || adminEmail || DEFAULT_ADMIN_EMAIL).trim();
   const nowIso = new Date().toISOString();
   const faTime = new Date().toLocaleTimeString('fa-IR');
