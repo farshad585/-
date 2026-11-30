@@ -92,12 +92,63 @@ interface EmailLogItem {
   to: string;
   subject: string;
   timestamp: string;
+  createdAt?: string;
   status: 'sent' | 'simulated' | 'failed';
   errorDetails?: string;
 }
 
 // Log of sent emails for debug / UI status
 const emailLogs: Array<EmailLogItem> = [];
+
+function escapeHtml(value: unknown): string {
+  if (value === null || value === undefined) return '';
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function syncEmailLogsFromSupabase(): Promise<EmailLogItem[]> {
+  const client = getSupabaseClient();
+  if (!client) return emailLogs;
+  try {
+    const { data, error } = await client.from('site_settings').select('value').eq('id', 'email_logs_store').single();
+    if (!error && data?.value && Array.isArray(data.value)) {
+      for (const item of data.value) {
+        if (item && item.id && !emailLogs.some(e => e.id === item.id)) {
+          emailLogs.push(item);
+        }
+      }
+      emailLogs.sort((a, b) => {
+        const ta = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return tb - ta;
+      });
+      if (emailLogs.length > 100) emailLogs.length = 100;
+    }
+  } catch (e) {
+    // non-fatal
+  }
+  return emailLogs;
+}
+
+async function pushEmailLog(item: EmailLogItem) {
+  emailLogs.unshift({ ...item, createdAt: item.createdAt || new Date().toISOString() });
+  if (emailLogs.length > 100) emailLogs.length = 100;
+  const client = getSupabaseClient();
+  if (!client) return;
+  try {
+    await client.from('site_settings').upsert({
+      id: 'email_logs_store',
+      value: emailLogs.slice(0, 100),
+      updated_at: new Date().toISOString()
+    });
+  } catch (e) {
+    // non-fatal
+  }
+}
 
 // Email payload definition
 export interface EmailPayload {
@@ -209,7 +260,7 @@ export async function sendMailSafely(
         const safeErrMsg = sanitizeErrorLog(rawErrMsg, [apiKey]);
         console.error(`❌ [RESEND API ERROR] To: ${toDisplay} | Error:`, safeErrMsg);
 
-        emailLogs.unshift({
+        await pushEmailLog({
           id: 'EML-ERR-' + Date.now(),
           type,
           to: toDisplay,
@@ -227,7 +278,7 @@ export async function sendMailSafely(
       }
 
       console.log(`✅ [RESEND EMAIL SENT] ID: ${data?.id} | To: ${toDisplay} | Subject: ${subject}`);
-      emailLogs.unshift({
+      await pushEmailLog({
         id: 'EML-' + Date.now(),
         type,
         to: toDisplay,
@@ -242,7 +293,7 @@ export async function sendMailSafely(
       const safeErrMsg = sanitizeErrorLog(rawErrMsg, [apiKey]);
       console.error(`❌ [RESEND EXCEPTION] To: ${toDisplay} | Error:`, safeErrMsg);
 
-      emailLogs.unshift({
+      await pushEmailLog({
         id: 'EML-ERR-' + Date.now(),
         type,
         to: toDisplay,
@@ -261,20 +312,20 @@ export async function sendMailSafely(
   }
 
   console.warn(`⚠️ [EMAIL NOT SENT - RESEND_API_KEY MISSING] Attempted To: ${toDisplay} | Subject: ${subject}`);
-  emailLogs.unshift({
+  await pushEmailLog({
     id: 'EML-SIM-' + Date.now(),
     type,
     to: toDisplay,
     subject: `[پیکربندی نشده] ${subject}`,
     timestamp: new Date().toLocaleTimeString('fa-IR'),
     status: 'simulated',
-    errorDetails: 'متغیر RESEND_API_KEY در تنظیمات Vercel یا پنل مدیریت تعریف نشده است.'
+    errorDetails: 'متغیر RESEND_API_KEY در تنظیمات سرور یا پنل مدیریت تعریف نشده است.'
   });
 
   return {
     success: false,
     status: 'simulated',
-    error: 'سرویس ایمیل به دلیل عدم تنظیم RESEND_API_KEY در Vercel فعال نیست.',
+    error: 'سرویس ایمیل به دلیل عدم تنظیم RESEND_API_KEY فعال نیست.',
     messageId: 'simulated-' + Date.now(),
   };
 }
@@ -1700,8 +1751,13 @@ const handleContactMessage = async (req: express.Request, res: express.Response)
     };
 
     contactMessages.unshift(newMessage);
+    persistContactMessagesToSupabase().catch(() => {});
 
-    const siteEmail = process.env.ADMIN_EMAIL || '40gates.main@gmail.com';
+    const siteEmail = (runtimeResendConfig.adminEmail || process.env.ADMIN_EMAIL || '40gates.main@gmail.com').trim();
+    const safeName = escapeHtml(name.trim());
+    const safeEmailHtml = escapeHtml(cleanEmail);
+    const safeSubject = escapeHtml(subject || 'پشتیبانی');
+    const safeMessageHtml = escapeHtml(message.trim()).replace(/\n/g, '<br/>');
 
     // 1. Send notification email to site owner
     await sendMailSafely({
@@ -1714,15 +1770,15 @@ const handleContactMessage = async (req: express.Request, res: express.Response)
             
             <div style="margin: 20px 0; font-size: 14px; line-height: 1.8;">
               <p><strong>کد تیکت:</strong> <span style="font-family: monospace; color: #4338ca;">${newMessage.id}</span></p>
-              <p><strong>نام فرستنده:</strong> ${name.trim()}</p>
-              <p><strong>ایمیل فرستنده:</strong> <a href="mailto:${cleanEmail}" style="color: #2563eb;">${cleanEmail}</a></p>
-              <p><strong>موضوع پیام:</strong> ${subject || 'پشتیبانی'}</p>
+              <p><strong>نام فرستنده:</strong> ${safeName}</p>
+              <p><strong>ایمیل فرستنده:</strong> <a href="mailto:${safeEmailHtml}" style="color: #2563eb;">${safeEmailHtml}</a></p>
+              <p><strong>موضوع پیام:</strong> ${safeSubject}</p>
               <p><strong>تاریخ و زمان:</strong> ${newMessage.faDate} - ساعت ${newMessage.faTime}</p>
             </div>
 
             <div style="background-color: #f1f5f9; border-right: 4px solid #6366f1; padding: 18px; border-radius: 8px; font-size: 13px; line-height: 1.8; color: #0f172a;">
               <strong>متن پیام:</strong><br/>
-              ${message.trim().replace(/\n/g, '<br/>')}
+              ${safeMessageHtml}
             </div>
 
             <p style="font-size: 11px; color: #64748b; margin-top: 25px; border-top: 1px solid #f1f5f9; pt: 15px;">
@@ -1744,7 +1800,7 @@ const handleContactMessage = async (req: express.Request, res: express.Response)
           </div>
 
           <p style="font-size: 14px; line-height: 1.8; color: #334155;">
-            جناب آقای / سرکار خانم <strong>${name.trim()}</strong> عزیز، با سلام و احترام؛
+            جناب آقای / سرکار خانم <strong>${safeName}</strong> عزیز، با سلام و احترام؛
           </p>
 
           <p style="font-size: 13px; line-height: 1.8; color: #475569;">
@@ -1754,11 +1810,11 @@ const handleContactMessage = async (req: express.Request, res: express.Response)
           <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 20px 0; font-size: 13px; line-height: 1.8;">
             <h4 style="color: #312e81; margin-top: 0; margin-bottom: 12px; font-size: 14px;">📋 خلاصه پیام ثبت شده شما:</h4>
             <p style="margin: 4px 0;"><strong>کد پیگیری:</strong> <span style="font-family: monospace; color: #4338ca;">${newMessage.id}</span></p>
-            <p style="margin: 4px 0;"><strong>موضوع:</strong> ${subject || 'پشتیبانی'}</p>
+            <p style="margin: 4px 0;"><strong>موضوع:</strong> ${safeSubject}</p>
             <p style="margin: 4px 0;"><strong>تاریخ ثبت:</strong> ${newMessage.faDate} - ساعت ${newMessage.faTime}</p>
             <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; color: #334155;">
               <strong>متن پیام:</strong><br/>
-              ${message.trim().replace(/\n/g, '<br/>')}
+              ${safeMessageHtml}
             </div>
           </div>
 
@@ -2023,8 +2079,9 @@ app.patch('/api/admin/contact-messages/:id', requireAdminAuth, (req, res) => {
 });
 
 // API Endpoint 2: Get Email Logs
-app.get('/api/email/logs', (req, res) => {
-  res.json({ success: true, logs: emailLogs });
+app.get('/api/email/logs', async (req, res) => {
+  const logs = await syncEmailLogsFromSupabase();
+  res.json({ success: true, logs });
 });
 
 // Admin & Developer Test Email Endpoint (with Resend API)
@@ -2156,12 +2213,15 @@ app.post('/api/email/forgot-password', async (req, res) => {
       console.warn('Admin password reset notify err:', e);
     }
 
-    // Record success in rate limiter and sync to Supabase
-    recordForgotPasswordSuccess(cleanEmail, Date.now(), getSupabaseClient());
+    // Record success only when email succeeds (or keep state synced)
+    if (userEmailResult.success) {
+      recordForgotPasswordSuccess(cleanEmail, Date.now(), getSupabaseClient());
+    }
 
-    return res.json({
-      success: true,
-      message: 'دستورالعمل بازیابی کلمه عبور به ایمیل شما ارسال شد.',
+    return res.status(userEmailResult.success ? 200 : 502).json({
+      success: userEmailResult.success,
+      message: userEmailResult.success ? 'دستورالعمل بازیابی کلمه عبور به ایمیل شما ارسال شد.' : undefined,
+      error: userEmailResult.success ? undefined : userEmailResult.error,
       status: userEmailResult.status
     });
   } catch (err: any) {
@@ -2192,7 +2252,7 @@ app.post('/api/email/welcome', async (req, res) => {
 
           <!-- Content -->
           <div style="padding: 25px; line-height: 1.8; font-size: 14px;">
-            <h2 style="color: #312e81; font-size: 18px; margin-top: 0;">سلام ${fullName || 'سالک گرامی'} عزیز، خوش آمدید! 🌸</h2>
+            <h2 style="color: #312e81; font-size: 18px; margin-top: 0;">سلام ${escapeHtml(fullName || 'سالک گرامی')} عزیز، خوش آمدید! 🌸</h2>
             <p>عضویت شما در وبسایت رسمی آکادمی ۴۰ دروازه با موفقیت ثبت گردید.</p>
             
             <div style="background-color: #f1f5f9; border-right: 4px solid #6366f1; padding: 15px; border-radius: 8px; margin: 20px 0;">
@@ -2246,11 +2306,14 @@ app.post('/api/email/welcome', async (req, res) => {
     }, 'welcome');
 
     return res.json({ 
-      success: true, 
+      success: welcomeResult.success,
+      registered: true,
+      emailSent: welcomeResult.success,
+      error: welcomeResult.error,
       message: welcomeResult.status === 'sent'
         ? 'ایمیل خوش‌آمدگویی با موفقیت ارسال شد.'
         : welcomeResult.status === 'simulated'
-        ? 'ثبت‌نام انجام شد (ایمیل در محیط آزمایشی شبیه‌سازی گردید).'
+        ? 'ثبت‌نام انجام شد اما کلید RESEND_API_KEY تنظیم نشده است.'
         : `ثبت‌نام انجام شد (${welcomeResult.error})`,
       status: welcomeResult.status
     });
