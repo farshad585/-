@@ -826,7 +826,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       };
     }
 
-    if (['DREAM20', 'FIRST20', 'WELCOME20'].includes(formatted)) {
+    if (formatted === 'DREAM20') {
+      return {
+        success: false,
+        message: 'این کد تخفیف غیرفعال شده است.'
+      };
+    }
+
+    if (['FIRST20', 'WELCOME20'].includes(formatted)) {
       // Check 1-time usage restriction
       const isUsed = localStorage.getItem('40gates_first_purchase_used') === 'true';
       if (isUsed) {

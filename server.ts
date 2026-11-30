@@ -992,7 +992,7 @@ app.post('/api/settings/vip-capacity', async (req, res) => {
 
 // Coupons / Discount Codes Store & Persistence
 let serverCouponsStore = [
-  { code: 'DREAM20', discount: '۲۰٪', percent: 20, minSpend: '۱,۰۰۰,۰۰۰ تومان', minSpendNum: 1000000, description: 'تخفیف ویژه اولین خرید', active: true },
+  { code: 'DREAM20', discount: '۲۰٪', percent: 20, minSpend: '۱,۰۰۰,۰۰۰ تومان', minSpendNum: 1000000, description: 'تخفیف ویژه اولین خرید', active: false },
   { code: 'BEDAR40', discount: '۴۰٪', percent: 40, minSpend: 'بدون حداقل خرید', minSpendNum: 0, description: 'تخفیف طلایی کمپین رویا', active: true },
   { code: 'VIPGATES', discount: '۱۵٪', percent: 15, minSpend: '۵۰۰,۰۰۰ تومان', minSpendNum: 500000, description: 'کد تخفیف اعضای VIP', active: true },
   { code: 'FIRST20', discount: '۲۰٪', percent: 20, minSpend: 'بدون حداقل خرید', minSpendNum: 0, description: 'تخفیف سفارش اول', active: true },
@@ -1005,7 +1005,17 @@ async function syncCouponsFromSupabase(): Promise<any[]> {
   try {
     const { data, error } = await client.from('site_settings').select('value').eq('id', 'coupons_store').single();
     if (!error && data?.value && Array.isArray(data.value) && data.value.length > 0) {
-      serverCouponsStore = data.value;
+      let changed = false;
+      serverCouponsStore = data.value.map((c: any) => {
+        if (c && String(c.code || '').toUpperCase() === 'DREAM20' && c.active !== false) {
+          changed = true;
+          return { ...c, active: false };
+        }
+        return c;
+      });
+      if (changed) {
+        persistCouponsToSupabase(serverCouponsStore).catch(() => {});
+      }
     }
   } catch (e) {
     console.warn('Supabase coupons sync warn:', e);

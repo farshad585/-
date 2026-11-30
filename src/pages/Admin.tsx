@@ -288,7 +288,7 @@ export default function Admin() {
 
   // Custom Discount Coupons state
   const [coupons, setCoupons] = useState<Array<{ code: string; discount: string; percent?: number; minSpend: string; minSpendNum?: number; description: string; active?: boolean }>>([
-    { code: 'DREAM20', discount: '۲۰٪', percent: 20, minSpend: '۱,۰۰۰,۰۰۰ تومان', description: 'تخفیف ویژه اولین خرید', active: true },
+    { code: 'DREAM20', discount: '۲۰٪', percent: 20, minSpend: '۱,۰۰۰,۰۰۰ تومان', description: 'تخفیف ویژه اولین خرید', active: false },
     { code: 'BEDAR40', discount: '۴۰٪', percent: 40, minSpend: 'بدون حداقل خرید', description: 'تخفیف طلایی کمپین رویا', active: true },
     { code: 'VIPGATES', discount: '۱۵٪', percent: 15, minSpend: '۵۰۰,۰۰۰ تومان', description: 'کد تخفیف اعضای VIP', active: true },
   ]);
