@@ -55,7 +55,7 @@ import {
 import type { WorkerEnv, WorkerExecutionContext } from './types';
 
 const ARCHIVED_PRODUCT_IDS = new Set(['45399']);
-const CATALOG_PRICING_VERSION = '2026-11-blackfriday-v1';
+const CATALOG_PRICING_VERSION = '2026-12-standard-v1';
 
 const DEFAULT_COUPONS = [
   { code: 'DREAM20', discount: '۲۰٪', percent: 20, minSpend: '۱,۰۰۰,۰۰۰ تومان', minSpendNum: 1000000, description: 'تخفیف ویژه اولین خرید', active: false },
@@ -230,13 +230,18 @@ function applyCatalogPricingMigration(list: any[]): { products: any[]; changed: 
     const ref = baseline.find((b: any) => b && b.id === item.id);
     if (ref) {
       changed = true;
-      return {
+      const migrated: any = {
         ...item,
         price: ref.price,
-        salePrice: ref.salePrice,
         shortDescription: ref.shortDescription || item.shortDescription,
         pricingVersion: CATALOG_PRICING_VERSION,
       };
+      if (typeof ref.salePrice === 'number') {
+        migrated.salePrice = ref.salePrice;
+      } else {
+        delete migrated.salePrice;
+      }
+      return migrated;
     }
     return item;
   });

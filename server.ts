@@ -862,7 +862,7 @@ let serverProductsStore: any[] = [];
 let diskProductsBaseline: any[] = [];
 
 const ARCHIVED_PRODUCT_IDS = new Set(['45399']);
-const CATALOG_PRICING_VERSION = '2026-11-blackfriday-v1';
+const CATALOG_PRICING_VERSION = '2026-12-standard-v1';
 
 function filterArchivedProducts(list: any[]): any[] {
   if (!Array.isArray(list)) return [];
@@ -877,13 +877,18 @@ function applyCatalogPricingMigration(list: any[]): { products: any[]; changed: 
     const baseline = diskProductsBaseline.find((b: any) => b && b.id === item.id);
     if (baseline) {
       changed = true;
-      return {
+      const migrated: any = {
         ...item,
         price: baseline.price,
-        salePrice: baseline.salePrice,
         shortDescription: baseline.shortDescription || item.shortDescription,
         pricingVersion: CATALOG_PRICING_VERSION,
       };
+      if (typeof baseline.salePrice === 'number') {
+        migrated.salePrice = baseline.salePrice;
+      } else {
+        delete migrated.salePrice;
+      }
+      return migrated;
     }
     return item;
   });

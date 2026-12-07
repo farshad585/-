@@ -23,7 +23,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const currentPrice = product.id === '45363' ? 3900000 : product.price;
   const currentSalePrice = product.salePrice && product.salePrice < currentPrice
     ? product.salePrice
-    : (product.id === '45363' ? 3510000 : undefined);
+    : undefined;
   const discountPercent = (currentSalePrice && !isOutOfStock)
     ? Math.round(((currentPrice - currentSalePrice) / currentPrice) * 100) 
     : 0;
@@ -87,11 +87,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         onClick={handleCardClick}
         className="bg-white rounded-2xl overflow-hidden cursor-pointer border border-[#EEEAF9] hover:border-[#8175CC] transition-all flex flex-col h-full relative shadow-xs hover:shadow-md"
       >
-        {/* Top Badges: Black Friday Discount & Stock/Pre-order */}
+        {/* Top Badges: Discount & Stock/Pre-order */}
         <div className="absolute top-2.5 inset-x-2.5 z-10 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
           {discountPercent > 0 ? (
-            <span className="bg-slate-900 text-amber-300 border border-amber-400/50 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs">
-              {discountPercent.toLocaleString('fa-IR')}٪ تخفیف بلک‌فرایدی
+            <span className="bg-rose-500 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs">
+              {discountPercent.toLocaleString('fa-IR')}٪ تخفیف
             </span>
           ) : (
             <span />

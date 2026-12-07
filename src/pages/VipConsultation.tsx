@@ -74,7 +74,6 @@ export default function VipConsultation() {
       title: 'مشاوره VIP ۳۰ روزه',
       subtitle: 'مناسب برای شروع مسیر و اصلاح تمرینات',
       price: 12900000,
-      salePrice: 11610000,
       badge: 'شروع استاندارد',
       features: [
         'ارتباط مستقیم با فرشاد میرشکاری در تلگرام',
@@ -91,7 +90,6 @@ export default function VipConsultation() {
       title: 'مشاوره VIP ۶۰ روزه',
       subtitle: 'مناسب برای همراهی عمیق‌تر و پیگیری مستمر',
       price: 18900000,
-      salePrice: 17010000,
       badge: 'محبوب‌ترین پلن',
       features: [
         'تمام امکانات پلن ۳۰ روزه',
@@ -108,7 +106,6 @@ export default function VipConsultation() {
       title: 'مشاوره VIP ۹۰ روزه',
       subtitle: 'مناسب برای همراهی کامل و بلندمدت',
       price: 24900000,
-      salePrice: 22410000,
       badge: 'تسلط کامل و جامع',
       features: [
         'تمام امکانات پلن‌های قبلی',
@@ -136,7 +133,7 @@ export default function VipConsultation() {
     const customVipItem: typeof vipProduct = {
       ...vipProduct,
       price: chosenPlan.price,
-      salePrice: chosenPlan.salePrice,
+      salePrice: undefined,
     };
 
     const durationStr = planId === '60days' ? '۶۰روزه' : planId === '90days' ? '۹۰روزه' : '۳۰روزه';
@@ -377,18 +374,10 @@ export default function VipConsultation() {
 
                     {/* Price Tag */}
                     <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-right space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs text-slate-500">شهریه پلن {plan.days === 30 ? '۳۰' : plan.days === 60 ? '۶۰' : '۹۰'} روزه:</span>
-                        <span className="bg-slate-900 text-amber-300 border border-amber-400/50 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-                          ۱۰٪ تخفیف بلک‌فرایدی
-                        </span>
-                      </div>
-                      <span className="text-xs text-slate-400 line-through font-mono block">
-                        {plan.price.toLocaleString('fa-IR')} تومان
-                      </span>
+                      <span className="text-xs text-slate-500 block">شهریه پلن {plan.days === 30 ? '۳۰' : plan.days === 60 ? '۶۰' : '۹۰'} روزه:</span>
                       <div className="flex items-baseline gap-1">
                         <span className="text-2xl md:text-3xl font-black text-slate-900 font-sans">
-                          {plan.salePrice.toLocaleString('fa-IR')}
+                          {plan.price.toLocaleString('fa-IR')}
                         </span>
                         <span className="text-xs font-bold text-slate-600">تومان</span>
                       </div>
@@ -443,9 +432,7 @@ export default function VipConsultation() {
               </div>
               <p className="text-xs text-slate-600 flex flex-wrap items-center gap-1.5">
                 <span>شهریه کل:</span>
-                <span className="text-slate-400 line-through font-mono">{activePlanData.price.toLocaleString('fa-IR')}</span>
-                <strong className="text-[#5243B2] font-black">{activePlanData.salePrice.toLocaleString('fa-IR')} تومان</strong>
-                <span className="bg-slate-900 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full">۱۰٪ تخفیف بلک‌فرایدی</span>
+                <strong className="text-[#5243B2] font-black">{activePlanData.price.toLocaleString('fa-IR')} تومان</strong>
                 <span>• شروع بلافاصله پس از تکمیل سفارش در چت تلگرام</span>
               </p>
             </div>
