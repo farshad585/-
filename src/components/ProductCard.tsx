@@ -20,7 +20,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const isWishlisted = wishlist.includes(product.id);
   const isPreOrder = product.isPreOrder || product.id === '45363';
   const isOutOfStock = product.stock === 0 && !isPreOrder;
-  const currentPrice = product.id === '45363' ? 3900000 : product.price;
+  const currentPrice = product.id === '45363' ? 5800000 : product.price;
   const currentSalePrice = product.salePrice && product.salePrice < currentPrice
     ? product.salePrice
     : undefined;

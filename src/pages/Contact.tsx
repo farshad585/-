@@ -110,12 +110,12 @@ export default function Contact() {
                 <div className="space-y-1">
                   <span className="block text-slate-900 font-bold">صفحه رسمی اینستاگرام:</span>
                   <a 
-                    href="https://www.instagram.com/farshad_g.o.d" 
+                    href="https://www.instagram.com/40gates_ir" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-indigo-600 hover:underline font-mono font-bold block dir-ltr text-right"
                   >
-                    instagram.com/farshad_g.o.d (@farshad_g.o.d)
+                    instagram.com/40gates_ir (@40gates_ir)
                   </a>
                 </div>
               </li>
@@ -125,12 +125,12 @@ export default function Contact() {
                 <div className="space-y-1">
                   <span className="block text-slate-900 font-bold">پشتیبانی و تلگرام:</span>
                   <a 
-                    href="https://t.me/OMEGA585" 
+                    href="https://t.me/GodOfDreamsAcademy" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-indigo-600 hover:underline font-mono font-bold block dir-ltr text-right"
                   >
-                    t.me/OMEGA585
+                    t.me/GodOfDreamsAcademy
                   </a>
                 </div>
               </li>

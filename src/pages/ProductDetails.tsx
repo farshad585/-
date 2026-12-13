@@ -157,9 +157,9 @@ export default function ProductDetails() {
     }
 
     if (product.id === '45363') { // 4-volume set (Pre-order)
-      let basePrice = 3900000;
+      let basePrice = 5800000;
       if (selectedFormat.includes('تمام رنگی')) {
-        basePrice = 4400000;
+        basePrice = 7800000;
       }
       return { originalPrice: basePrice, finalPrice: basePrice, discountPercent: 0 };
     }
@@ -354,7 +354,7 @@ export default function ProductDetails() {
                   <span className="text-lg font-black text-slate-900 font-sans">
                     {finalPrice === 0 && product.type === 'pdf' && product.downloadUrl
                       ? 'رایگان' 
-                      : (finalPrice || 3900000).toLocaleString('fa-IR') + ' تومان'}
+                      : (finalPrice || 5800000).toLocaleString('fa-IR') + ' تومان'}
                   </span>
                 )}
               </div>
@@ -463,7 +463,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت معمولی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ استاندارد کاغذ سوئدی (۴ جلد)</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۳,۹۰۰,۰۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۵,۸۰۰,۰۰۰ تومان</span>
                     </button>
 
                     {/* Quality 2: تمام رنگی */}
@@ -478,7 +478,7 @@ export default function ProductDetails() {
                     >
                       <span className="block font-bold">کیفیت تمام رنگی</span>
                       <span className="text-[10px] text-slate-500 mt-1 block">چاپ تمام‌رنگی ویژه نفیس (۴ جلد)</span>
-                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۴,۴۰۰,۰۰۰ تومان</span>
+                      <span className="text-[11px] text-indigo-700 font-black mt-1.5 block">۷,۸۰۰,۰۰۰ تومان</span>
                     </button>
                   </>
                 ) : product.id === '45322' ? (

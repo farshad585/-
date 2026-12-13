@@ -55,7 +55,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-3">
             <a 
-              href="https://www.instagram.com/farshad_g.o.d" 
+              href="https://www.instagram.com/40gates_ir" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="p-2.5 bg-indigo-50 hover:bg-gradient-to-r hover:from-purple-600 hover:to-indigo-600 hover:text-white rounded-xl transition-all text-indigo-600 shadow-xs flex items-center gap-1.5"
@@ -64,7 +64,7 @@ export default function Footer() {
               <Instagram size={18} />
             </a>
             <a 
-              href="https://t.me/OMEGA585" 
+              href="https://t.me/GodOfDreamsAcademy" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="p-2.5 bg-indigo-50 hover:bg-gradient-to-r hover:from-purple-600 hover:to-indigo-600 hover:text-white rounded-xl transition-all text-indigo-600 shadow-xs flex items-center gap-1.5"
@@ -138,23 +138,23 @@ export default function Footer() {
             <li className="flex items-center gap-2.5">
               <Instagram size={18} className="text-pink-600 shrink-0" />
               <a 
-                href="https://www.instagram.com/farshad_g.o.d" 
+                href="https://www.instagram.com/40gates_ir" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="hover:text-indigo-600 dir-ltr font-mono font-semibold transition-colors"
               >
-                @farshad_g.o.d
+                @40gates_ir
               </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Send size={18} className="text-sky-500 shrink-0" />
               <a 
-                href="https://t.me/Farshad_God" 
+                href="https://t.me/GodOfDreamsAcademy" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="hover:text-indigo-600 dir-ltr font-mono font-semibold transition-colors"
               >
-                t.me/Farshad_God
+                t.me/GodOfDreamsAcademy
               </a>
             </li>
             <li className="flex items-center gap-2.5">

@@ -7,7 +7,7 @@
     "shortDescription": "نسخه چاپی نفیس جلد اول مرجع رویابینی آگاهانه و برنامه‌ریزی ذهن.",
     "price": 899000,
     "salePrice": 809100,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [
@@ -36,7 +36,7 @@
     "shortDescription": "راهنمای جامع رویابینی آگاهانه، تلقین روانی و کنترل ضمیر ناخودآگاه با انتخاب کیفیت چاپ دلخواه.",
     "price": 599000,
     "salePrice": 539100,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [
@@ -69,7 +69,7 @@
     "shortDescription": "دستورالعمل‌های ویژه برنامه‌ریزی و کنترل ابرکامپیوتر بیولوژیک ذهن در دو کیفیت چاپ.",
     "price": 559000,
     "salePrice": 503100,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [
@@ -99,7 +99,7 @@
     "shortDescription": "دوره پیشرفته صوتی کتاب سوم چهل دروازه به ماورا همراه ۱۰٪ تخفیف.",
     "price": 12000000,
     "salePrice": 10800000,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "course",
     "category": "courses",
     "images": [
@@ -128,7 +128,7 @@
     "shortDescription": "دوره تخصصی صوتی کتاب دوم چهل دروازه به ماورا به همراه فایل‌های تمرینی.",
     "price": 8000000,
     "salePrice": 7200000,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "course",
     "category": "courses",
     "images": [
@@ -157,7 +157,7 @@
     "shortDescription": "۴۰ ساعت آموزش جامع صوتی برون‌فکنی و رویابینی آگاهانه همراه پشتیبانی.",
     "price": 6000000,
     "salePrice": 5400000,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "course",
     "category": "courses",
     "images": [
@@ -185,8 +185,8 @@
     "englishTitle": "40 Gates Complete 4-Volume Book Set",
     "description": "این دوره‌ی آموزشی چهارجلدی حاصل بیست سال تجربه، آموزش و پژوهش بر موضوع برنامه‌ریزی ذهن و رویابینی آگاهانه است. برای شما که در جست‌وجوی شادی، هیجان و تجربه‌ی اوج لذت در بهشت شخصی رویاهایتان هستید؛ و نمی‌خواهید همانند افراد ناآگاه، هر شب در خواب‌های پوچ و کابوس‌های دلهره‌آور سرگردان باشید.\n\nآنچه پیش روی شماست، معجونی از ایده‌های طلایی و ترفندهای منحصربه‌فرد برای تسلط بر ذهن و خواب شفاف است؛ که طی سال‌ها کاوش و بررسی هزاران روش متفاوت برای کنترل آگاهانه‌ی رویاها حاصل گردیده است. این آموزش‌های ساده و روان به‌نحوی تنظیم شده‌اند که می‌توانید به‌راحتی و در کمترین زمان ممکن، آن‌ها را یاد بگیرید و به کار ببندید.\n\nاگر آماده‌اید که به‌سوی موفقیت و شادکامی در خواب و بیداری گام بردارید و به نتایج حیرت‌انگیز برسید؛ بدانید که نقشه‌ی راهنمای مناسبی را در دست دارید. نبوغ ذاتی نیست. شعور ذاتی نیست. خودباوری ذاتی نیست. شما صاحب یک مغز تکامل‌یافته هستید؛ و این کتاب حاوی دستورالعمل‌هایی ویژه برای برنامه‌ریزی و کنترل این ابرکامپیوتر بیولوژیک است. همین حالا تصمیم بگیرید که چگونه می‌خواهید از زندگی خود استفاده کنید. اگر مصمم به یادگیری مهارت آفرینش رویاهای آگاهانه و تسلط بر دنیای خواب‌های شفاف هستید؛ از آموزش‌های تنظیم‌شده در این کتاب استفاده کنید؛ و آرزوی دیرینه‌ی دستیابی به بهشت شخصی خویش را تحقق بخشید.",
     "shortDescription": "دوره آموزشی چهارجلدی و آموزش برنامه‌ریزی ذهن و رویابینی آگاهانه.",
-    "price": 3900000,
-    "pricingVersion": "2026-12-standard-v1",
+    "price": 5800000,
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "courses",
     "images": [
@@ -226,7 +226,7 @@
     "description": "ثبت‌نام مستقیم در خدمات مشاوره VIP اختصاصی و ارتباط مستقیم با فرشاد میرشکاری در چت تلگرام.\n\n✅ تحلیل روزانه تمرینات و رویاهای شما توسط استاد\n✅ ارائه راهکارهای کلیدی و اصلاح متد تمرینی\n✅ پاسخگویی اختصاصی به تمامی پرسش‌های ماورایی و رویابینی در طول دوره",
     "shortDescription": "ارتباط مستقیم، پشتیبانی اختصاصی تلگرام و تحلیل روزانه رویاها با استاد فرشاد میرشکاری.",
     "price": 12900000,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "course",
     "category": "courses",
     "images": [
@@ -256,7 +256,7 @@
     "shortDescription": "نگاهی طنزآمیز و لطیف به معماها و تناقض‌های پیچیده ذهن انسان.",
     "price": 499000,
     "salePrice": 399200,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [
@@ -285,7 +285,7 @@
     "shortDescription": "۱۸ ساعت فایل صوتی آرامش‌بخش برای ورود آسان به خواب عمیق و رویاهای شفاف.",
     "price": 1988000,
     "salePrice": 1570520,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "audio",
     "category": "audiobooks",
     "images": [
@@ -314,7 +314,7 @@
     "shortDescription": "تکنیک میان‌بر و فایل صوتی سابلیمینال دسترسی سریع به ابرآگاه.",
     "price": 699000,
     "salePrice": 559200,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "audio",
     "category": "audiobooks",
     "images": [
@@ -342,7 +342,7 @@
     "shortDescription": "نسخه صوتی ۱۸ فصلی با صدای خانم زهرا سن‌شناس جهت خواب راحت و آرامش ذهن.",
     "price": 268000,
     "salePrice": 241200,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "audio",
     "category": "audiobooks",
     "images": [
@@ -371,7 +371,7 @@
     "shortDescription": "روشی عملی و تجربی برای درمان کابوس‌ها و بیداری در رویا.",
     "price": 299000,
     "salePrice": 269100,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [
@@ -400,7 +400,7 @@
     "shortDescription": "رمان علمی-تخیلی ۳ جلدی و آموزش حرفه‌ای رویابینی شفاف در قالب داستان.",
     "price": 1999000,
     "salePrice": 1799100,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [
@@ -433,7 +433,7 @@
     "shortDescription": "گوشه‌ای از مکاشفات معنوی در دنیای رویاهای شفاف و سفر به درون.",
     "price": 299000,
     "salePrice": 239200,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [
@@ -463,7 +463,7 @@
     "shortDescription": "کتابی اثرگذار و دل‌نشین در باب احساسات، عشق، آگاهی و انتخاب‌های سرنوشت‌ساز در زندگی.",
     "price": 499000,
     "salePrice": 399200,
-    "pricingVersion": "2026-12-standard-v1",
+    "pricingVersion": "2026-12-standard-v2",
     "type": "printed",
     "category": "books",
     "images": [

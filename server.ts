@@ -862,7 +862,7 @@ let serverProductsStore: any[] = [];
 let diskProductsBaseline: any[] = [];
 
 const ARCHIVED_PRODUCT_IDS = new Set(['45399']);
-const CATALOG_PRICING_VERSION = '2026-12-standard-v1';
+const CATALOG_PRICING_VERSION = '2026-12-standard-v2';
 
 function filterArchivedProducts(list: any[]): any[] {
   if (!Array.isArray(list)) return [];
@@ -1923,7 +1923,7 @@ const handleContactMessage = async (req: express.Request, res: express.Response)
           </div>
 
           <div style="background-color: #eff6ff; border-radius: 10px; padding: 15px; font-size: 12px; color: #1e40af; line-height: 1.6;">
-            💡 <strong>نکته:</strong> اگر نیاز به ارسال فایل یا توضیحات تکمیلی دارید، می‌توانید مستقیماً به همین ایمیل (40gates.main@gmail.com) یا اکانت تلگرام <a href="https://t.me/Farshad_God" style="color: #2563eb; font-weight: bold;">t.me/Farshad_God</a> پیام دهید.
+            💡 <strong>نکته:</strong> اگر نیاز به ارسال فایل یا توضیحات تکمیلی دارید، می‌توانید مستقیماً به همین ایمیل (40gates.main@gmail.com) یا اکانت تلگرام <a href="https://t.me/GodOfDreamsAcademy" style="color: #2563eb; font-weight: bold;">t.me/GodOfDreamsAcademy</a> پیام دهید.
           </div>
 
           <div style="text-align: center; margin-top: 30px; pt: 20px; border-top: 1px solid #f1f5f9; color: #94a3b8; font-size: 11px;">
@@ -2052,7 +2052,7 @@ app.post('/api/admin/contact-messages/:id/reply', requireAdminAuth, async (req, 
             </p>
 
             <div style="background-color: #eff6ff; border-radius: 10px; padding: 12px 15px; font-size: 12px; color: #1e40af; display: inline-block; margin-top: 5px;">
-              💬 پشتیبانی تلگرام: <a href="https://t.me/Farshad_God" style="color: #2563eb; font-weight: bold; text-decoration: none;">t.me/Farshad_God</a>
+              💬 پشتیبانی تلگرام: <a href="https://t.me/GodOfDreamsAcademy" style="color: #2563eb; font-weight: bold; text-decoration: none;">t.me/GodOfDreamsAcademy</a>
             </div>
           </div>
 
@@ -2284,7 +2284,7 @@ app.post('/api/email/forgot-password', async (req, res) => {
           </p>
 
           <div style="background-color: #f1f5f9; border-right: 4px solid #6366f1; padding: 15px; border-radius: 8px; margin: 20px 0; font-size: 13px; line-height: 1.8;">
-            جهت تسریع در بازیابی کلمه عبور و حفظ امنیت حساب، لطفاً با ایمیل پشتیبانی به آدرس <a href="mailto:${adminEmail}" style="color: #2563eb; font-weight: bold;">${adminEmail}</a> یا پشتیبانی تلگرام <a href="https://t.me/Farshad_God" style="color: #2563eb; font-weight: bold;">t.me/Farshad_God</a> در ارتباط باشید.
+            جهت تسریع در بازیابی کلمه عبور و حفظ امنیت حساب، لطفاً با ایمیل پشتیبانی به آدرس <a href="mailto:${adminEmail}" style="color: #2563eb; font-weight: bold;">${adminEmail}</a> یا پشتیبانی تلگرام <a href="https://t.me/GodOfDreamsAcademy" style="color: #2563eb; font-weight: bold;">t.me/GodOfDreamsAcademy</a> در ارتباط باشید.
           </div>
 
           <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: 15px; margin-top: 20px;">
@@ -2374,8 +2374,8 @@ app.post('/api/email/welcome', async (req, res) => {
 
             <div style="font-size: 12px; color: #64748b; line-height: 1.6;">
               <p style="margin: 0;"><strong>راه ارتباط مستقیم با فرشاد میرشکاری:</strong></p>
-              <p style="margin: 4px 0;">📷 اینستاگرام: <a href="https://www.instagram.com/farshad_g.o.d" style="color: #4f46e5;">instagram.com/farshad_g.o.d</a></p>
-              <p style="margin: 4px 0;">✈️ تلگرام: <a href="https://t.me/Farshad_God" style="color: #0284c7;">t.me/Farshad_God</a></p>
+              <p style="margin: 4px 0;">📷 اینستاگرام: <a href="https://www.instagram.com/40gates_ir" style="color: #4f46e5;">instagram.com/40gates_ir</a></p>
+              <p style="margin: 4px 0;">✈️ تلگرام: <a href="https://t.me/GodOfDreamsAcademy" style="color: #0284c7;">t.me/GodOfDreamsAcademy</a></p>
               ${gmailUser ? `<p style="margin: 4px 0;">✉️ ایمیل پشتیبانی: <a href="mailto:${gmailUser}" style="color: #4f46e5;">${gmailUser}</a></p>` : ''}
             </div>
           </div>

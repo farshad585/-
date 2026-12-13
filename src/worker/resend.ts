@@ -466,8 +466,8 @@ export function buildWelcomeEmailHtml(params: {
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 25px 0;" />
           <div style="font-size: 12px; color: #64748b; line-height: 1.6;">
             <p style="margin: 0;"><strong>راه ارتباط مستقیم با فرشاد میرشکاری:</strong></p>
-            <p style="margin: 4px 0;">📷 اینستاگرام: <a href="https://www.instagram.com/farshad_g.o.d" style="color: #4f46e5;">instagram.com/farshad_g.o.d</a></p>
-            <p style="margin: 4px 0;">✈️ تلگرام: <a href="https://t.me/Farshad_God" style="color: #0284c7;">t.me/Farshad_God</a></p>
+            <p style="margin: 4px 0;">📷 اینستاگرام: <a href="https://www.instagram.com/40gates_ir" style="color: #4f46e5;">instagram.com/40gates_ir</a></p>
+            <p style="margin: 4px 0;">✈️ تلگرام: <a href="https://t.me/GodOfDreamsAcademy" style="color: #0284c7;">t.me/GodOfDreamsAcademy</a></p>
             ${safeSupportEmail ? `<p style="margin: 4px 0;">✉️ ایمیل پشتیبانی: <a href="mailto:${safeSupportEmail}" style="color: #4f46e5;">${safeSupportEmail}</a></p>` : ''}
           </div>
         </div>
@@ -494,7 +494,7 @@ export function buildForgotPasswordEmailHtml(params: { email: string; adminEmail
           درخواست بازیابی کلمه عبور برای حساب کاربری متصل به ایمیل <strong>${safeEmail}</strong> ثبت شده است.
         </p>
         <div style="background-color: #f1f5f9; border-right: 4px solid #6366f1; padding: 15px; border-radius: 8px; margin: 20px 0; font-size: 13px; line-height: 1.8;">
-          جهت تسریع در بازیابی کلمه عبور و حفظ امنیت حساب، لطفاً با ایمیل پشتیبانی به آدرس <a href="mailto:${safeAdmin}" style="color: #2563eb; font-weight: bold;">${safeAdmin}</a> یا پشتیبانی تلگرام <a href="https://t.me/Farshad_God" style="color: #2563eb; font-weight: bold;">t.me/Farshad_God</a> در ارتباط باشید.
+          جهت تسریع در بازیابی کلمه عبور و حفظ امنیت حساب، لطفاً با ایمیل پشتیبانی به آدرس <a href="mailto:${safeAdmin}" style="color: #2563eb; font-weight: bold;">${safeAdmin}</a> یا پشتیبانی تلگرام <a href="https://t.me/GodOfDreamsAcademy" style="color: #2563eb; font-weight: bold;">t.me/GodOfDreamsAcademy</a> در ارتباط باشید.
         </div>
         <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: 15px; margin-top: 20px;">
           اگر این درخواست توسط شما ثبت نشده است، می‌توانید این ایمیل را نادیده بگیرید.

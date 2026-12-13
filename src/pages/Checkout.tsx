@@ -304,12 +304,12 @@ export default function Checkout() {
               💡 لطفاً تصویر فیش واریزی را به همراه شماره سفارش به تلگرام پشتیبانی ارسال فرمایید.
             </p>
             <a
-              href="https://t.me/OMEGA585"
+              href="https://t.me/GodOfDreamsAcademy"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-bold font-mono text-sm underline decoration-indigo-300 underline-offset-4 transition-colors"
             >
-              <span>t.me/OMEGA585</span>
+              <span>t.me/GodOfDreamsAcademy</span>
               <Send size={14} className="rotate-[-30deg]" />
             </a>
           </div>

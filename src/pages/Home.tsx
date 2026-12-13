@@ -70,7 +70,7 @@ export default function Home() {
   return (
     <>
       <SEO 
-        title="صفحه اصلی | چهل دروازه آگاهی" 
+        title="صفحه اصلی | چهل دروازه به ماورا" 
         description="مرجع تخصصی آموزش علمی و معنوی رویابینی شفاف، کنترل رویا، غلبه بر فلج خواب و بیداری ناخودآگاه. خرید کتاب، فایل صوتی و دوره‌های تخصصی خواب شفاف."
       />
 
@@ -91,7 +91,7 @@ export default function Home() {
           <div className="absolute inset-0 -m-16 z-0 overflow-hidden pointer-events-none">
             <img 
               src={desktopHeroImg} 
-              alt="چهل دروازه آگاهی - نسخه دسکتاپ" 
+              alt="چهل دروازه به ماورا - نسخه دسکتاپ" 
               className="w-full h-full object-cover object-center opacity-90"
               loading="eager"
               width={1672}
@@ -105,11 +105,6 @@ export default function Home() {
           {/* Hero Content Desktop */}
           <div className="relative z-10 max-w-4xl mx-auto text-center px-4 space-y-7 my-4">
             <div className="space-y-3">
-              <div className="flex items-center justify-center gap-3 mb-2">
-                <span className="h-[1px] w-8 bg-[#7062C4]/40"></span>
-                <span className="text-[#5243B2] text-xs uppercase tracking-[0.2em] font-semibold font-mono">مرجع تخصصی رویابینی آگاهانه</span>
-                <span className="h-[1px] w-8 bg-[#7062C4]/40"></span>
-              </div>
               <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
                 <TextBlurReveal 
                   text="تبدیل شدن به آفریدگار رویاها،" 
@@ -255,7 +250,7 @@ export default function Home() {
             <MobileHeroMedia
               imageSrc={phoneHeroImg}
               videoSrc={heroMobileDanceVideo}
-              alt="چهل دروازه آگاهی - نسخه موبایل"
+              alt="چهل دروازه به ماورا - نسخه موبایل"
             />
             {/* Gradient overlay for contrast on left side */}
             <div className="absolute inset-0 bg-gradient-to-l from-transparent via-white/50 to-white/95" />
@@ -263,15 +258,6 @@ export default function Home() {
 
             {/* Text Content strictly placed on the LEFT side of the screen (Left half) */}
             <div className="absolute left-3 xs:left-3.5 top-0 bottom-0 w-[39%] sm:w-[36%] max-w-[200px] flex flex-col justify-center text-right space-y-2.5 z-10" dir="rtl">
-              {/* Eyebrow - Single Line with dashes on both sides */}
-              <div className="flex items-center gap-0.5 justify-start">
-                <span className="text-[#5243B2] text-[10px] xs:text-[11px] sm:text-xs font-bold">—</span>
-                <span className="text-[#5243B2] text-[10px] xs:text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
-                  مرجع تخصصی رویابینی آگاهانه
-                </span>
-                <span className="text-[#5243B2] text-[10px] xs:text-[11px] sm:text-xs font-bold">—</span>
-              </div>
-
               {/* Main Heading - Larger original size, strictly on the left side, 4 lines */}
               <h1 className="text-xl xs:text-[22px] sm:text-[26px] font-black text-slate-900 leading-[1.25] tracking-tight text-right flex flex-col items-start">
                 <span className="block whitespace-nowrap">
@@ -591,7 +577,7 @@ export default function Home() {
               این دوره آموزشی حاصل بیست سال تجربه، آموزش و پژوهش بر موضوع برنامه‌ریزی ذهن و رویابینی آگاهانه است. با ثبت پیش‌خرید در اولویت چاپ جدید (ارسال: فروردین ماه ۱۴۰۶) و دریافت هدیه ویژه ۵۰٪ تخفیف دوره‌های صوتی قرار گیرید.
             </p>
             <div className="flex flex-wrap gap-3 items-center pt-2">
-              <span className="text-lg font-bold text-[#5243B2]">۳,۹۰۰,۰۰۰ تومان</span>
+              <span className="text-lg font-bold text-[#5243B2]">۵,۸۰۰,۰۰۰ تومان</span>
             </div>
           </div>
 

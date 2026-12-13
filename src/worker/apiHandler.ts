@@ -55,7 +55,7 @@ import {
 import type { WorkerEnv, WorkerExecutionContext } from './types';
 
 const ARCHIVED_PRODUCT_IDS = new Set(['45399']);
-const CATALOG_PRICING_VERSION = '2026-12-standard-v1';
+const CATALOG_PRICING_VERSION = '2026-12-standard-v2';
 
 const DEFAULT_COUPONS = [
   { code: 'DREAM20', discount: '۲۰٪', percent: 20, minSpend: '۱,۰۰۰,۰۰۰ تومان', minSpendNum: 1000000, description: 'تخفیف ویژه اولین خرید', active: false },
